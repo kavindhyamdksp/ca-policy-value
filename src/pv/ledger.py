@@ -509,6 +509,11 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
         if id(r) in current:
             groups.setdefault((r.id, r.legal_status), []).append(r)
+    periods: set[tuple[str, str, dt.date]] = set()
+    for r in current_records(ledger.records):  # one current entry per id, status and effective_from
+        if _period(r) in periods:
+            errs.append(f"{r.file}:{r.id}: same status and effective_from recorded twice; use supersedes")
+        periods.add(_period(r))
     seen: set[tuple[str, str, dt.date, dt.date]] = set()
     for r in ledger.records:
         key = (*_period(r), r.recorded_at)

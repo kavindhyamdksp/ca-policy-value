@@ -171,8 +171,8 @@ def test_historical_export_ignores_later_recordings(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("order", [1, -1])
-def test_later_recording_wins_a_tie_in_either_file_order(tmp_path: Path, order: int) -> None:
-    """Same observation date and status, different recorded_at: no dependence on file order (review r4)."""
+def test_same_period_twice_needs_supersedes(tmp_path: Path, order: int) -> None:
+    """A correction of the same observation date must supersede the earlier one (reviews r4, r5)."""
     kw = {"legal_status": "observation", "freshness": "market_observation", "effective_from": "2026-11-18"}
     first = rec(
         "qc.x", {"settlement": 45}, recorded_at="2026-12-12", sources=[src(retrieved="2026-12-12")], **kw
@@ -180,6 +180,13 @@ def test_later_recording_wins_a_tie_in_either_file_order(tmp_path: Path, order: 
     second = rec(
         "qc.x", {"settlement": 49}, recorded_at="2026-12-13", sources=[src(retrieved="2026-12-13")], **kw
     )
-    led = load_ledger(write_ledger(tmp_path, [first, second][::order]))
+    led = load_ledger(write_ledger(tmp_path / "plain", [first, second][::order]))
+    assert any("recorded twice; use supersedes" in e for e in validate(led, dt.date(2026, 12, 13)))
+    led = load_ledger(write_ledger(tmp_path / "sup", [first, {**second, "supersedes": "qc.x"}][::order]))
+    assert validate(led, dt.date(2026, 12, 13)) == []
     assert led.view(dt.date(2026, 12, 13)).get("qc.x").value == {"settlement": 49}
     assert led.view(dt.date(2026, 12, 12)).get("qc.x").value == {"settlement": 45}
+    assert [r.recorded_at for r in due_records(led.records)] == [dt.date(2026, 12, 13)]
+    a = load_ledger(write_ledger(tmp_path / "a", [first]))
+    (row,) = diff_ledgers(a, led)
+    assert [x["value"] for x in row["after"]] == [{"settlement": 49}]

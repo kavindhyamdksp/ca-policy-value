@@ -46,4 +46,5 @@ Re-verification (maintainers)
 - Repeal or a downgrade is **not** expressible in the ledger yet: neither a `repealed` entry nor an
   `effective_to` deactivates an earlier `enacted`/`in_force` entry in the loader. Do not record one; flag it
   for the owner (open gap, plan D19).
-- Two entries may not share id, status, `effective_from` and `recorded_at` (the validator rejects it).
+- Only one current entry per id, status and `effective_from`: a second recording of the same period must carry
+  `supersedes`, and two entries may not also share `recorded_at` (the validator rejects both).
