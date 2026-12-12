@@ -22,7 +22,7 @@ code{font-size:.85em}a{color:var(--accent)}.chip{background:var(--chip);border-r
 <td><span class="chip">{{ r.legal_status }}</span>{% if not r.current %} <span class="chip">history</span>{% endif %}<br><small>confidence {{ r.confidence }} · recorded {{ r.recorded_at }}</small></td>
 <td>{{ r.effective_from }}{% if r.effective_to %} → {{ r.effective_to }}{% endif %}</td>
 <td><code>{{ r.value|tojson }}</code> {{ r.unit }}{% if r.currency_basis != "n/a" %} <small>({{ r.currency_basis }})</small>{% endif %}</td>
-<td>{{ r.sources|map(attribute="retrieved")|max }}<br>{% if not r.current %}<small>replaced by a later entry; no SLA</small>{% elif r.days_left < 0 %}<span class="stale">stale ({{ -r.days_left }} d past SLA)</span>{% else %}<small>{{ r.days_left }} d left ({{ r.freshness }})</small>{% endif %}</td>
+<td>{{ r.sources|map(attribute="retrieved")|max }}<br>{% if not r.current %}<small>{% if r.recorded_at > as_of %}recorded after {{ as_of }}{% else %}replaced by a later entry; no SLA{% endif %}</small>{% elif r.days_left < 0 %}<span class="stale">stale ({{ -r.days_left }} d past SLA)</span>{% else %}<small>{{ r.days_left }} d left ({{ r.freshness }})</small>{% endif %}</td>
 <td><details><summary>{{ r.sources|length }} source{{ "s" if r.sources|length != 1 }}{% if not r.has_primary_source %} · secondary only{% endif %}</summary><ul>
 {% for s in r.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.publisher }}: {{ s.title }}</a> <small>({{ s.source_type }}; {{ s.locator }})</small>{% if s.excerpt %}<br><small>“{{ s.excerpt }}”</small>{% endif %}</li>
 {% endfor %}</ul>{% if r.notes %}<small>{{ r.notes }}</small>{% endif %}</details></td>

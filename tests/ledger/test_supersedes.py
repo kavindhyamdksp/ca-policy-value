@@ -150,3 +150,21 @@ def test_cases_saved_in_october_still_reproduce(name: str) -> None:
     case = load_case(ROOT / "cases" / f"{name}.yaml").model_copy(update={"as_of": OCT})
     res, _, _ = evaluate(case, load_ledger())
     assert res["metrics"]["npv"] == pytest.approx(OCTOBER_NPV[name], abs=1.0)
+
+
+def test_same_day_duplicates_are_rejected(tmp_path: Path) -> None:
+    """Resolution must not depend on file order (review r3)."""
+    a = rec("fed.x", 1, recorded_at="2026-12-11", supersedes="fed.x")
+    b = rec("fed.x", 2, recorded_at="2026-12-11", supersedes="fed.x")
+    old = rec("fed.x", 0, recorded_at="2026-09-29")
+    errs = validate(load_ledger(write_ledger(tmp_path, [old, a, b])), DEC)
+    assert any("duplicate entry" in e for e in errs)
+
+
+def test_historical_export_ignores_later_recordings(tmp_path: Path) -> None:
+    led = load_ledger(_observations(tmp_path))
+    rows = json.loads(export.ledger_json(led, OCT))["records"]
+    aug = rows[0]
+    assert (aug["effective_from"], aug["current"], aug["days_left"]) == ("2026-08-19", True, 84)
+    assert rows[1]["current"] is False
+    assert "recorded after 2026-10-15" in export.ledger_html(led, OCT)

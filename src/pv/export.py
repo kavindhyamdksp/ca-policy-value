@@ -100,16 +100,17 @@ def _row(r: Record, as_of: dt.date, current: set[int]) -> dict[str, Any]:
     d["file"] = r.file
     d["days_left"] = days_left(r, as_of)
     d["has_primary_source"] = r.has_primary
-    d["current"] = id(r) in current  # False: replaced, or an earlier observation (history)
+    d["current"] = id(r) in current  # False: history, or recorded after as_of
     return d
 
 
-def _current(ledger: Ledger) -> set[int]:
-    return {id(r) for r in due_records(ledger.records)}
+def _current(ledger: Ledger, as_of: dt.date) -> set[int]:
+    """Entries current on `as_of`: recorded by then, not replaced, not an earlier observation."""
+    return {id(r) for r in due_records(r for r in ledger.records if r.recorded_at <= as_of)}
 
 
 def ledger_json(ledger: Ledger, as_of: dt.date) -> str:
-    cur = _current(ledger)
+    cur = _current(ledger, as_of)
     payload = {
         "schema": EXPORT_SCHEMA,
         "engine": f"policyvalue-ca {__version__}",
@@ -147,7 +148,7 @@ def ledger_csv(ledger: Ledger, as_of: dt.date) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(CSV_COLUMNS)
-    cur = _current(ledger)
+    cur = _current(ledger, as_of)
     for r in _sorted(ledger):
         primary = next((s.url for s in r.sources if s.source_type in PRIMARY), r.sources[0].url)
         w.writerow(
@@ -175,7 +176,7 @@ def ledger_csv(ledger: Ledger, as_of: dt.date) -> str:
 
 
 def ledger_html(ledger: Ledger, as_of: dt.date) -> str:
-    cur = _current(ledger)
+    cur = _current(ledger, as_of)
     rows = [_row(r, as_of, cur) for r in _sorted(ledger)]
     return _HTML.get_template("ledger.html.j2").render(
         rows=rows,

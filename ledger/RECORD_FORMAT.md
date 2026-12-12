@@ -41,5 +41,9 @@ Re-verification (maintainers)
   Views dated before today still see the old entry; later views see the new one.
 - New market observation: append a new `observation` entry with its own `effective_from` (no `supersedes`);
   earlier observations of the id stay as history and no longer count for freshness.
-- Status change (e.g. announced → enacted, repeal) or a new period: append a new entry with that status or
-  period (no `supersedes`); the loader already prefers the higher status and the later period.
+- Status upgrade (announced → proposed → enacted → in_force) or a new period: append a new entry with that
+  status or period (no `supersedes`); the loader prefers the higher status and the later period.
+- Repeal or a downgrade is **not** expressible in the ledger yet: neither a `repealed` entry nor an
+  `effective_to` deactivates an earlier `enacted`/`in_force` entry in the loader. Do not record one; flag it
+  for the owner (open gap, plan D19).
+- Two entries may not share id, status, `effective_from` and `recorded_at` (the validator rejects it).

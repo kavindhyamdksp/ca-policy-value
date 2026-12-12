@@ -6,10 +6,11 @@ Run `pv drift --from <old tag> --to <new tag>` to see the decision impact on sav
 ## ledger-v2026.12.0 — 2026-12-11
 
 40 entries / 36 record ids (3 earlier entries kept as history). Scheduled re-verification of the 12 records
-due 2027-01-07 (100-day SLA). Their sources were re-fetched on 2026-12-11, and a source was re-dated only where
-its excerpt was re-confirmed on that day's page. These keep their 2026-09-29 date: the three ICAP excerpts in
-`fed.carbon.benchmark_path`, the Finance submissions-paragraph excerpt in `fed.ct_itc.domestic_content`, and the
-paywalled *The Logic* article in `fed.cgf.ccfd`. Decision impact on the golden cases (`pv drift --from
+due 2027-01-07 (100-day SLA). Sources were re-fetched on 2026-12-11 where reachable, and a source was re-dated
+only where its excerpt was re-confirmed on that day's page. Not re-verified, so they keep 2026-09-29: the three
+ICAP excerpts in `fed.carbon.benchmark_path` and the Finance submissions-paragraph excerpt in
+`fed.ct_itc.domestic_content` (pages loaded, excerpts not re-quoted), and *The Logic* in `fed.cgf.ccfd` (paywalled;
+text not readable). GGPPA Schedule 4 (not a due record) could not be fetched (DNS failure). Decision impact on the golden cases (`pv drift --from
 ledger-v2026.10.2`): no flips; `golden_hp_qc` base NPV +$64,654 (149,867 → 214,520, still GO) from the new
 auction settlement; AB and BC base NPVs unchanged (the headline path only moves the upper-bound band: levelized
 123.08 → 121.83 $/t). Cases dated before 2026-12-11 still see the October entries and reproduce their October

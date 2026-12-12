@@ -507,6 +507,12 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
         if id(r) in current:
             groups.setdefault((r.id, r.legal_status), []).append(r)
+    seen: set[tuple[str, str, dt.date, dt.date]] = set()
+    for r in ledger.records:
+        key = (*_period(r), r.recorded_at)
+        if key in seen:  # resolution would depend on file order
+            errs.append(f"{r.file}:{r.id}: duplicate entry (same status, effective_from and recorded_at)")
+        seen.add(key)
     for (rid, status), recs in groups.items():
         if status == "observation":  # point observations may accumulate
             continue
