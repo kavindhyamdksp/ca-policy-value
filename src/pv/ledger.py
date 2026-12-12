@@ -187,6 +187,22 @@ def default_ledger_dir() -> Path:
     return Path(str(resources.files("pv") / "_ledger"))
 
 
+def current_records(records: Iterable[Record]) -> list[Record]:
+    """Entries not replaced by a later recording.
+
+    An entry with `supersedes: <its own id>` replaces every entry of the same id and legal status recorded
+    before it. Replaced entries stay in the file (history for earlier `as_of` views) but are skipped by views
+    that can see the replacement, by the overlap check and by freshness SLAs.
+    """
+    recs = list(records)
+    latest: dict[tuple[str, str], dt.date] = {}
+    for r in recs:
+        if r.supersedes == r.id:
+            key = (r.id, r.legal_status)
+            latest[key] = max(latest.get(key, r.recorded_at), r.recorded_at)
+    return [r for r in recs if not r.recorded_at < latest.get((r.id, r.legal_status), r.recorded_at)]
+
+
 @dataclass(frozen=True)
 class Ledger:
     records: tuple[Record, ...]
@@ -203,7 +219,7 @@ class Ledger:
         min_legal_status: MinStatus = "enacted",
         overrides: Iterable[Override] = (),
     ) -> LedgerView:
-        visible = [r for r in self.records if r.recorded_at <= as_of]
+        visible = current_records(r for r in self.records if r.recorded_at <= as_of)
         by_id: dict[str, list[Record]] = {}
         for r in visible:
             by_id.setdefault(r.id, []).append(r)
@@ -438,6 +454,7 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
     """All integrity checks beyond the JSON schema. Returns human-readable errors (empty = valid)."""
     errs = list(ledger.errors)
     groups: dict[tuple[str, str], list[Record]] = {}
+    current = {id(r) for r in current_records(ledger.records)}
     for r in ledger.records:
         where = f"{r.file}:{r.id}"
         if r.unit not in UNITS:
@@ -459,6 +476,10 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
             errs.append(f"{where}: recorded_at in the future")
         if r.legal_status in ("enacted", "in_force") and not r.has_primary:
             errs.append(f"{where}: {r.legal_status} record needs a primary source")
+        if r.supersedes is not None and r.supersedes != r.id:
+            errs.append(f"{where}: supersedes must name the entry's own id ({r.supersedes!r})")
+        if id(r) not in current:
+            continue  # replaced by a later recording: kept for history, exempt from overlap and freshness
         if r.is_stale(today):
             sla = FRESHNESS_SLA_DAYS[r.freshness]
             errs.append(f"{where}: stale — retrieved {r.retrieved}, SLA {sla} days ({r.freshness})")

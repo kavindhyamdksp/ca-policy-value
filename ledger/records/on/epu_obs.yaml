@@ -35,5 +35,5 @@ records:
   notes: Discount keys are fractions and price is CAD/t. CarbonCredits compares the C$72 trade to a regulatory level
     of CAD 80 (a ~10% discount), not to the 2025 C$95 charge; IETA brief is dated September 2025 (day not shown).
     Re-fetched 2026-12-11, unchanged; Ontario does not auction EPUs and no newer dated quote was found.
-  recorded_at: 2026-12-11
+  recorded_at: 2026-09-29
   reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

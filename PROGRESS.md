@@ -78,7 +78,7 @@ Resume: read this + AGENTS.md only, continue at the first unchecked item. Open g
 - [x] SPEC NFR: 72-state grid < 1 s test (was 12 states)
 - [ ] (user) make the repository public (G2 cannot start while private)
 - [ ] (maintainer) re-verify 12 records before 2027-01-07 and 18 before 2027-03-28 (plan §2.7)
-  - [x] 2026-12-11: 12 records due 2027-01-07 re-verified (ledger-v2026.12.0 PR; QC auction #49, benchmark path filled, AB floor still announced — re-check Jan 2027)
+  - [x] 2026-12-11: 12 records due 2027-01-07 re-verified (ledger-v2026.12.0, PR #9; QC auction #49, benchmark path filled, AB floor still announced — re-check Jan 2027); D19 `supersedes` implemented after review r1
 
 - [ ] (user) M7 pilots: find ≥3 partners (docs/validation/pilot_kit.md) → G1 read-out
 - [ ] (user) tax review of ITC/CCA records

@@ -30,4 +30,11 @@ Each file under `records/` holds `records:` — a list of entries of exactly thi
 Rules
 - Every number must be read from a page you fetched in this task. Never from memory.
 - If a record cannot be verified within 2 fetches, return `UNVERIFIED: <id>: <reason>` instead of YAML.
-- Excerpts verbatim and <= 25 words. No other prose in the answer.
+- Excerpts verbatim and <= 25 words, one contiguous passage (no ellipsis joins; use a second source entry with
+  its own locator instead). No other prose in the answer.
+
+Re-verification (maintainers)
+- Value and status unchanged: add or re-date sources (`retrieved`), update notes; keep `recorded_at`. A
+  re-dated source must have its excerpt re-confirmed on the page fetched that day; otherwise leave its date.
+- Value or status changed: keep the old entry untouched and append a new entry with today's `recorded_at` and
+  `supersedes: <the same id>`. Views dated before today still see the old entry; later views see the new one.

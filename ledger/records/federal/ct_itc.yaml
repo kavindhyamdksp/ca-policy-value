@@ -181,6 +181,57 @@ records:
   instrument: ct_itc
   parameter: domestic_content_requirement
   value:
+    status: consultation closed; outcome pending
+    consultation_open: '2026-02-13'
+    consultation_close: '2026-03-13'
+    credits: Clean Technology ITC; Clean Electricity ITC
+    thresholds: not specified
+    decision: none announced
+  unit: text
+  currency_basis: n/a
+  effective_from: 2026-02-13
+  effective_to: null
+  legal_status: proposed
+  confidence: high
+  freshness: announcement
+  sources:
+  - url: https://www.canada.ca/en/department-finance/news/2026/02/government-launches-consultations-on-potential-domestic-content-requirement-for-clean-technology-and-clean-electricity-investment-tax-credits.html
+    title: Government launches consultations on potential domestic content requirement for Clean Technology and
+      Clean Electricity investment tax credits
+    publisher: Department of Finance Canada
+    published: 2026-02-13
+    retrieved: 2026-09-29
+    locator: News release, paragraph 1
+    excerpt: launched consultations on the possibility of introducing a domestic content requirement under the Clean
+      Technology and Clean Electricity investment tax credits (ITCs).
+    source_type: primary_gov
+  - url: https://www.canada.ca/en/department-finance/news/2026/02/government-launches-consultations-on-potential-domestic-content-requirement-for-clean-technology-and-clean-electricity-investment-tax-credits.html
+    title: Government launches consultations on potential domestic content requirement for Clean Technology and
+      Clean Electricity investment tax credits
+    publisher: Department of Finance Canada
+    published: 2026-02-13
+    retrieved: 2026-09-29
+    locator: News release, submissions paragraph
+    excerpt: Canadians and stakeholders are encouraged to send their comments to cleangrowthitc-ciicroissancepropre@fin.gc.ca
+      by March 13, 2026.
+    source_type: primary_gov
+  - url: https://www.torys.com/en/our-latest-thinking/torys-quarterly/q2-2026/clean-economy-investment-tax-credits
+    title: Clean economy investment tax credits (Torys Quarterly, Q2 2026)
+    publisher: Torys LLP
+    published: null
+    retrieved: 2026-09-29
+    locator: Domestic content consultation discussion
+    excerpt: It remains to be seen whether the requirements will ultimately be introduced
+    source_type: secondary
+  notes: No thresholds or effective dates were proposed in the release; no outcome found in either fetched source
+    (Torys Q2 2026 says it remains to be seen). Torys page shows no exact publication date.
+  recorded_at: 2026-09-29
+  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+- id: fed.ct_itc.domestic_content
+  jurisdiction: FED
+  instrument: ct_itc
+  parameter: domestic_content_requirement
+  value:
     status: 'Budget 2026: domestic content bonus (not a requirement); targeted consultation on scope and parameters'
     consultation_open: '2026-02-13'
     consultation_close: '2026-03-13'
@@ -193,7 +244,7 @@ records:
     decision: bonus announced; parameters pending a 60-day consultation from Budget 2026
   unit: text
   currency_basis: n/a
-  effective_from: 2026-02-13
+  effective_from: 2026-11-05
   effective_to: null
   legal_status: proposed
   confidence: high
@@ -258,3 +309,4 @@ records:
     2040, not 2034); fed.ct_itc.rate_schedule is unchanged because that extension is not enacted.'
   recorded_at: 2026-12-11
   reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
+  supersedes: fed.ct_itc.domestic_content

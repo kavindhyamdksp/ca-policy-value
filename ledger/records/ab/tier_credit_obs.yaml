@@ -35,5 +35,5 @@ records:
     dated 2025-12-01. Neither source names a specific trade date or instrument split (offsets vs EPCs). Re-fetched
     2026-12-11, unchanged; no newer dated public quote found (an undated Clean Prosperity page says about $30, not
     adopted).
-  recorded_at: 2026-12-11
+  recorded_at: 2026-09-29
   reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

@@ -149,6 +149,12 @@ Updates in v0.2.1 / ledger-v2026.10.2 (2026-10-06):
 | D4 | **Resolved.** `fed.cca.expensing` 2030–31 = 0.75 and 2032–33 = 0.55, derived from Reg. 1100(2) A.1 and 1104(4.01); Class 53 keeps 100% to 2033 (`fed.cca.expensing_classes` `53: 1.0`); Class 43.2 is confirmed absent | Primary text of the Regulations retrieved; the kernel no longer stops for in-service 2030–2033 |
 | D18 | The enhanced first-year deduction is the whole year-1 claim; the remainder starts declining balance in year 2 | Bug: with a fraction below 100%, the kernel also claimed half the class rate on the remainder in year 1. Without effect while only 100%/0% were in the ledger |
 
+Updates in ledger-v2026.12.0 (2026-12-11, scheduled re-verification):
+
+| # | Change | Why |
+|---|---|---|
+| D19 | `supersedes: <own id>` is implemented: such an entry replaces earlier-recorded entries of the same id and legal status in views that can see it; replaced entries stay in the file, exempt from the overlap check, freshness SLAs, the review queue and drift's record diff. Re-verification without a change bumps source `retrieved` only and keeps `recorded_at` | Editing a value in place with a new `recorded_at` hid the record from every case with an earlier `as_of` (saved October cases failed with "record unavailable"; independent review pvledger-202612-r1). SPEC FR-1 already lists `supersedes` |
+
 ### 2.6 v0.2.0 engineering record (M8, 2026-09-30)
 
 Ungated engineering done ahead of the pilots, so that the gates, when they clear, lead straight to

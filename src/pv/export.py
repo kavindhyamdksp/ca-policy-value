@@ -16,7 +16,7 @@ from typing import Any
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from pv import __version__
-from pv.ledger import FRESHNESS_SLA_DAYS, PRIMARY, Ledger, Record
+from pv.ledger import FRESHNESS_SLA_DAYS, PRIMARY, Ledger, Record, current_records
 
 EXPORT_SCHEMA = "pv.ledger-export/v1"
 
@@ -40,7 +40,10 @@ def days_left(r: Record, as_of: dt.date) -> int:
 def review_queue(ledger: Ledger, as_of: dt.date, within_days: int) -> list[dict[str, Any]]:
     """Entries due for re-verification within `within_days` (stale ones first), with their sources."""
     rows = []
+    current = {id(r) for r in current_records(ledger.records)}
     for r in _sorted(ledger):
+        if id(r) not in current:
+            continue
         left = days_left(r, as_of)
         if left <= within_days:
             rows.append(
@@ -76,7 +79,7 @@ def sla_history(ledger_on: Callable[[dt.date], Ledger | None], as_of: dt.date, d
             missing += 1
             clean.append(False)
             continue
-        ids = sorted({r.id for r in led.records if r.is_stale(d)})
+        ids = sorted({r.id for r in current_records(led.records) if r.is_stale(d)})
         if ids:
             stale_days.append({"date": d.isoformat(), "stale": ids})
         clean.append(not ids)

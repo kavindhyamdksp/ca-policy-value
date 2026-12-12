@@ -38,12 +38,21 @@ records:
     publisher: Government of Canada and Government of Alberta
     published: 2026-05-15
     retrieved: 2026-12-11
-    locator: s. 1.5.1.2 Financial Mechanism
-    excerpt: jointly fund CfDs covering up to 75 million tonnes ... maximum liability of $600 million per party.
+    locator: s. 1.5.1.2 Financial Mechanism (volume)
+    excerpt: Canada and Alberta will jointly fund CfDs covering up to 75 million tonnes of emissions reductions, issued
+      on an equal cost-shared basis,
+    source_type: primary_gov
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.5.1.2 Financial Mechanism (liability cap)
+    excerpt: up to an agreed upon maximum liability of $600 million per party.
     source_type: primary_gov
   notes: C$1.2B pool is the sum of the two C$600M per-party maxima (Implementation Agreement s. 1.5.1.2; Osler and
     Blakes agree). CfDs are for investments between 2030 and 2040 (s. 1.5.1.1). Unit CAD applies to the dollar keys;
     volume_mt is megatonnes CO2e. effective_from is the Osler publication date as announcement proxy. Program details
     and strike prices not announced as of 2026-12-11.
-  recorded_at: 2026-12-11
+  recorded_at: 2026-09-29
   reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
