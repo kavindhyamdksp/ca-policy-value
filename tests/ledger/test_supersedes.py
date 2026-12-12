@@ -168,3 +168,18 @@ def test_historical_export_ignores_later_recordings(tmp_path: Path) -> None:
     assert (aug["effective_from"], aug["current"], aug["days_left"]) == ("2026-08-19", True, 84)
     assert rows[1]["current"] is False
     assert "recorded after 2026-10-15" in export.ledger_html(led, OCT)
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_later_recording_wins_a_tie_in_either_file_order(tmp_path: Path, order: int) -> None:
+    """Same observation date and status, different recorded_at: no dependence on file order (review r4)."""
+    kw = {"legal_status": "observation", "freshness": "market_observation", "effective_from": "2026-11-18"}
+    first = rec(
+        "qc.x", {"settlement": 45}, recorded_at="2026-12-12", sources=[src(retrieved="2026-12-12")], **kw
+    )
+    second = rec(
+        "qc.x", {"settlement": 49}, recorded_at="2026-12-13", sources=[src(retrieved="2026-12-13")], **kw
+    )
+    led = load_ledger(write_ledger(tmp_path, [first, second][::order]))
+    assert led.view(dt.date(2026, 12, 13)).get("qc.x").value == {"settlement": 49}
+    assert led.view(dt.date(2026, 12, 12)).get("qc.x").value == {"settlement": 45}

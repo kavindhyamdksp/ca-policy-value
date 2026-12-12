@@ -307,7 +307,9 @@ class LedgerView:
         recs = self.by_id.get(rid, [])
         if trusted:
             recs = [r for r in recs if r.overridden or r.passes(self.min_legal_status)]
-        return sorted(recs, key=lambda r: (r.effective_from, STATUS_RANK.get(r.legal_status, 9)))
+        # recorded_at breaks ties: of two entries for the same date and status, the later recording wins
+        rank = STATUS_RANK.get
+        return sorted(recs, key=lambda r: (r.effective_from, rank(r.legal_status, 9), r.recorded_at))
 
     def get(self, rid: str, *, trusted: bool = True, scenario: bool = False) -> Record:
         """Latest (by effective_from, as of the view date) entry for an id."""

@@ -38,7 +38,11 @@ def days_left(r: Record, as_of: dt.date) -> int:
 
 
 def review_queue(ledger: Ledger, as_of: dt.date, within_days: int) -> list[dict[str, Any]]:
-    """Entries due for re-verification within `within_days` (stale ones first), with their sources."""
+    """Entries due for re-verification within `within_days` (stale ones first), with their sources.
+
+    Uses the sources as they are in this ledger: re-verification re-dates sources in place, so a past `as_of`
+    on today's ledger is not a historical snapshot. For history, load the ledger published on that date
+    (`load_ledger_at` / `pv ledger sla`, which read git history)."""
     rows = []
     due = {id(r) for r in due_records(r for r in ledger.records if r.recorded_at <= as_of)}
     for r in _sorted(ledger):
