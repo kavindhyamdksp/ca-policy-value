@@ -1,7 +1,7 @@
 # Golden case 1 — industrial process heat pump, Quebec (validation Example 1, production treatment).
 # QC cap-and-trade reaches every gas user, so carbon value applies whether or not the site is covered.
 case_id: golden_hp_qc
-as_of: 2026-10-15
+as_of: 2026-12-11
 min_legal_status: enacted
 facility:
   province: QC

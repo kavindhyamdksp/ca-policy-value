@@ -21,7 +21,7 @@ records:
     title: Deputy Prime Minister welcomes the Canada Growth Fund's first carbon contract for difference
     publisher: Department of Finance Canada
     published: 2023-12-20
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: news release, allocation paragraph
     excerpt: up to $7 billion of its current $15 billion in capital to issue all forms of contracts for difference
       and offtake agreements.
@@ -37,5 +37,7 @@ records:
     source_type: secondary
   notes: Program existence, allocation and first deal (Entropy, Dec 2023) confirmed; contracts are negotiated deal-by-deal.
     No Budget 2025 commitment found in either fetched source (both 2023); no cgf-fcc.ca page found by search.
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+    Finance release re-fetched 2026-12-11, unchanged (The Logic is paywalled, not re-dated); no change to the $7B
+    allocation found in Budget 2026 chapter 1 or on cgf-fcc.ca.
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

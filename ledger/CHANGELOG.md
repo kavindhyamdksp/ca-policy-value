@@ -3,6 +3,43 @@
 Ledger releases are git tags `ledger-vYYYY.MM.N`. Each entry lists added, changed and removed records.
 Run `pv drift --from <old tag> --to <new tag>` to see the decision impact on saved cases.
 
+## ledger-v2026.12.0 — 2026-12-11
+
+37 entries / 36 record ids. Scheduled re-verification of the 12 records due 2027-01-07 (100-day SLA); every
+source re-fetched 2026-12-11. Decision impact on the golden cases (`pv drift --from ledger-v2026.10.2`): no flips;
+`golden_hp_qc` base NPV +$64,654 (149,867 → 214,520, still GO) from the new auction settlement; AB and BC base
+NPVs unchanged (the headline path only moves the upper-bound band: levelized 123.08 → 121.83 $/t).
+
+Changed
+- `qc.spede.auction_obs`: November 2026 Joint Auction #49 (held 2026-11-18, report 2026-11-25) replaces #48:
+  settlement C$45.11 → C$46.99, reserve C$38.81 → C$39.93 (USD 32.88 / 27.94 at 1.4291 CAD/USD). Primary:
+  CARB/MELCCPBFP summary results report, Table 4; Québec news release.
+- `fed.carbon.benchmark_path` (still announced; confidence medium → high): 2028–2029 = 100 and 2031–2034 =
+  118/121/124/127 added from primary sources (canada.ca federal benchmark page, May 15, 2026 trajectory; Canada–
+  Alberta Implementation Agreement s. 1.2.1.1). Before, 2028–2029 were linearly interpolated (105/110). The full
+  updated benchmark has not been published; GGPPA Schedule 4 could not be re-fetched (DNS failure).
+- `fed.ct_itc.domestic_content` (still proposed): Budget 2026 (2026-11-05) proposes a domestic content **bonus**
+  of up to 10 points (CT ITC) and 5 points (CE ITC), parameters set after a 60-day consultation. Not used by the
+  kernel.
+
+Re-dated (value and status unchanged; new primary source where noted)
+- `ab.tier.floor` — still **announced**: no floor regulation filed or gazetted as of 2026-12-11 (target
+  2026-12-31). Adds the Implementation Agreement (s. 1.2.3.4–1.2.3.5) as a primary source. Re-check in January
+  2027: enactment flips `golden_ab_abatement_ccfd`.
+- `ab.tier.fund_price` (2027+ announced entry), `ab.tier.dic_cap`, `ab.ccfd.joint_pool` — Implementation
+  Agreement added as a primary source; no ministerial order for the 2027 fund price, no direct-investment standard,
+  no CCfD program launch found.
+- `ab.tier.credit_obs`, `bc.obps.credit_obs`, `fed.obps.credit_obs`, `on.eps.epu_obs` — secondary quotes
+  re-confirmed; no newer dated public price found (Climate Decode 2026-07-03 repeats the BC ~$65 figure).
+- `fed.cgf.ccfd` — Finance release re-confirmed; no change to the $7B allocation found.
+
+Tooling: golden cases, case templates and test date constants move to `as_of: 2026-12-11` (records recorded
+after a case's `as_of` are invisible to it); SLA/queue tests now derive their dates from the ledger.
+
+Not changed, for review
+- Budget 2026 also proposes extending the CT and CE ITCs to the end of 2040 (CT phase-out to 15% in 2040, not
+  2034). `fed.ct_itc.rate_schedule` (in_force) is unchanged until enacted.
+
 ## ledger-v2026.10.2 — 2026-10-06
 
 37 entries / 36 record ids. Decision impact on the golden cases (`pv drift --from ledger-v2026.10.0`): no NPV

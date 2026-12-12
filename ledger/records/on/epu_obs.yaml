@@ -20,7 +20,7 @@ records:
     title: 'Business Brief: Ontario EPS'
     publisher: IETA
     published: 2025-09-01
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: p. 4, Market commentary
     excerpt: In 2025, EPUs are transacting at a 15–20% discount to the annual compliance price.
     source_type: secondary
@@ -28,11 +28,12 @@ records:
     title: 'Canada''s Carbon Pricing Reset in 2026: Will Industry Step Up or Stall Climate Progress?'
     publisher: CarbonCredits.com
     published: 2025-12-01
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Ontario EPS section
     excerpt: units (EPUs) recently traded at around CAD 72 per tonne
     source_type: secondary
   notes: Discount keys are fractions and price is CAD/t. CarbonCredits compares the C$72 trade to a regulatory level
     of CAD 80 (a ~10% discount), not to the 2025 C$95 charge; IETA brief is dated September 2025 (day not shown).
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+    Re-fetched 2026-12-11, unchanged; Ontario does not auction EPUs and no newer dated quote was found.
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

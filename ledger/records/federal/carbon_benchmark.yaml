@@ -7,7 +7,13 @@ records:
   value:
     2026: 95
     2027: 100
+    2028: 100
+    2029: 100
     2030: 115
+    2031: 118
+    2032: 121
+    2033: 124
+    2034: 127
     2035: 130
     2040: 140
   unit: CAD/t
@@ -15,7 +21,7 @@ records:
   effective_from: 2026-01-01
   effective_to: null
   legal_status: announced
-  confidence: medium
+  confidence: high
   freshness: announcement
   sources:
   - url: https://icapcarbonaction.com/en/news/canada-publishes-new-carbon-price-trajectory
@@ -44,12 +50,30 @@ records:
     excerpt: From 2036 onward, the price is indexed to inflation with a 1.5% annual escalator, reaching CAD 140
       by 2040.
     source_type: secondary
-  notes: 'Only years explicitly stated by ICAP are in the series; the source implies 2031-34 = 118/121/124/127 (+3/yr)
-    but does not explicitly state 2028-29 = 100. ICAP: new trajectory is part of an updated federal benchmark ''that
-    will be published later in 2026''. The canada.ca industrial carbon pricing page (modified 2026-07-23) was fetched
-    but the trajectory was not found in its extracted text; Osler/GLJ not fetched (2-fetch cap).'
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  - url: https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/carbon-pollution-pricing-federal-benchmark-information.html
+    title: The federal carbon pollution pricing benchmark
+    publisher: Environment and Climate Change Canada
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: notice on the updated headline price trajectory (as of May 15, 2026), per-year list
+    excerpt: This new trajectory will be part of a full, updated federal benchmark that will be published later in 2026.
+    source_type: primary_gov
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.2.1.1 Policy Price on Carbon (Headline Price), list 2026-2035
+    excerpt: $115 in 2030; $118 in 2031; $121 in 2032; $124 in 2033; $127 in 2034; $130 in 2035;
+    source_type: primary_gov
+  notes: 'Every year 2026-2035 is now stated in a primary source: the canada.ca benchmark page lists the May 15, 2026
+    trajectory for all industrial carbon pricing systems ($95 2026, $100 2027-2029, $115 2030, +$3/yr to $130 2035,
+    1.5%/yr escalator to $140 in 2040), identical to the Implementation Agreement list. 2036-2039 are not stated as
+    figures. Still announced: the full updated benchmark had not been published as of 2026-12-11 and GGPPA
+    Schedule 4 could not be re-fetched (DNS failure on laws-lois.justice.gc.ca); Budget 2026 says Canada intends to
+    update the benchmark.'
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
 - id: fed.ggppa.schedule4
   jurisdiction: FED
   instrument: ggppa

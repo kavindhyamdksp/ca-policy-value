@@ -20,7 +20,7 @@ records:
     title: Future of Canada's carbon markets anchored by Canada-Alberta MOU implementation agreement
     publisher: Osler, Hoskin & Harcourt LLP
     published: 2026-05-25
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Carbon contracts for difference
     excerpt: covering up to 75 million tonnes of emissions reductions up to an agreed upon maximum liability of
       $600 million each
@@ -29,12 +29,21 @@ records:
     title: 'Implementation of the Canada-Alberta MOU: Key Takeaways for Carbon Markets in Alberta'
     publisher: Blake, Cassels & Graydon LLP
     published: 2026-05-28
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Contracts for difference
     excerpt: up to a maximum investment of C$600-million per party
     source_type: secondary
-  notes: C$1.2B pool is the sum of the two C$600M per-party maxima (sources state per-party caps; EY also gives
-    CA$600m per party and 75 Mt). Unit CAD applies to the dollar keys; volume_mt is megatonnes CO2e. effective_from
-    is Osler publication date as announcement proxy.
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.5.1.2 Financial Mechanism
+    excerpt: jointly fund CfDs covering up to 75 million tonnes ... maximum liability of $600 million per party.
+    source_type: primary_gov
+  notes: C$1.2B pool is the sum of the two C$600M per-party maxima (Implementation Agreement s. 1.5.1.2; Osler and
+    Blakes agree). CfDs are for investments between 2030 and 2040 (s. 1.5.1.1). Unit CAD applies to the dollar keys;
+    volume_mt is megatonnes CO2e. effective_from is the Osler publication date as announcement proxy. Program details
+    and strike prices not announced as of 2026-12-11.
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

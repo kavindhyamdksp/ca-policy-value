@@ -19,7 +19,7 @@ records:
     title: 'Implementation of the Canada-Alberta MOU: Key Takeaways for Carbon Markets in Alberta'
     publisher: Blake, Cassels & Graydon LLP
     published: 2026-05-28
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Discussion of current TIER credit market
     excerpt: TIER credits have been trading as low as C$20
     source_type: secondary
@@ -27,11 +27,13 @@ records:
     title: 'Canada''s Carbon Pricing Reset in 2026: Will Industry Step Up or Stall Climate Progress?'
     publisher: CarbonCredits.com
     published: 2025-12-01
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Alberta TIER section
     excerpt: Despite a compliance price of CAD 95 per tonne, market credits trade at around CAD 18 per tonne.
     source_type: secondary
   notes: Observation date is the Blakes publication date (2026-05-28) for base C$20; the C$18 low is from CarbonCredits
-    dated 2025-12-01. Neither source names a specific trade date or instrument split (offsets vs EPCs).
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+    dated 2025-12-01. Neither source names a specific trade date or instrument split (offsets vs EPCs). Re-fetched
+    2026-12-11, unchanged; no newer dated public quote found (an undated Clean Prosperity page says about $30, not
+    adopted).
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

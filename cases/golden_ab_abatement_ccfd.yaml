@@ -2,7 +2,7 @@
 # The announced TIER floor is not yet law: with min_legal_status=enacted it is only a scenario.
 # When the floor regulation comes into force, `pv drift` should show this decision flip.
 case_id: golden_ab_abatement_ccfd
-as_of: 2026-10-15
+as_of: 2026-12-11
 min_legal_status: enacted
 facility:
   province: AB

@@ -2,7 +2,7 @@
 # EVERY VALUE BELOW IS A SYNTHETIC PLACEHOLDER. Replace each one marked REPLACE with your project data.
 # Field reference: docs/user_guide.md §2 · editor schema: `pv schema case --out case.schema.json`
 case_id: my-heat-pump                    # REPLACE: output folder name
-as_of: 2026-10-15                        # REPLACE: ledger view date
+as_of: 2026-12-11                        # REPLACE: ledger view date
 min_legal_status: enacted                # announced | proposed | enacted | in_force
 facility:
   province: "ON"                         # REPLACE: AB | "ON" | BC | QC (always quote "ON")

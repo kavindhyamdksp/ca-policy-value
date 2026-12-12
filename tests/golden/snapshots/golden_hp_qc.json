@@ -1,10 +1,10 @@
 {
   "carbon": {
     "band_levelized": {
-      "base": 84.26,
-      "high": 84.26,
-      "low": 72.49,
-      "upper_bound_headline": 84.26
+      "base": 87.77,
+      "high": 87.77,
+      "low": 74.58,
+      "upper_bound_headline": 87.77
     },
     "breakeven_flat": 76.12,
     "breakeven_position": "within the band, at or below the base credit price",
@@ -14,26 +14,26 @@
     "floor_mode": "auto",
     "kind": "qc",
     "path": {
-      "2027": 48.3128,
-      "2028": 51.743,
-      "2029": 55.4168,
-      "2030": 59.3514,
-      "2031": 63.5653,
-      "2032": 68.0784,
-      "2033": 72.912,
-      "2034": 78.0888,
-      "2035": 83.6331,
-      "2036": 89.571,
-      "2037": 95.9306,
-      "2038": 102.7416,
-      "2039": 110.0363,
-      "2040": 117.8489,
-      "2041": 126.2161,
-      "2042": 135.1775,
-      "2043": 144.7751,
-      "2044": 155.0541,
-      "2045": 166.063,
-      "2046": 177.8534
+      "2027": 50.3263,
+      "2028": 53.8995,
+      "2029": 57.7263,
+      "2030": 61.8249,
+      "2031": 66.2145,
+      "2032": 70.9157,
+      "2033": 75.9507,
+      "2034": 81.3432,
+      "2035": 87.1186,
+      "2036": 93.304,
+      "2037": 99.9286,
+      "2038": 107.0235,
+      "2039": 114.6222,
+      "2040": 122.7603,
+      "2041": 131.4763,
+      "2042": 140.8111,
+      "2043": 150.8087,
+      "2044": 161.5161,
+      "2045": 172.9838,
+      "2046": 185.2656
     },
     "scenario": "base"
   },
@@ -45,14 +45,14 @@
       "GO if itc_granted=True",
       "GO if credit_scenario=base",
       "GO if credit_scenario=high",
-      "breakeven carbon $76/t vs base $84/t levelized",
+      "breakeven carbon $76/t vs base $88/t levelized",
       "CT ITC eligibility is not_listed (granted in base: False)"
     ],
-    "npv": 149866.69
+    "npv": 214520.37
   },
   "emissions": {
-    "abatement_cost_net_per_t": -6.01,
-    "abatement_cost_onsite_per_t": -5.98,
+    "abatement_cost_net_per_t": -8.6,
+    "abatement_cost_onsite_per_t": -8.56,
     "grid_added_t_per_yr": 10.3,
     "grid_basis": "average (ledger)",
     "grid_ef_g_kwh": 2.565,
@@ -64,24 +64,24 @@
   },
   "engine": "policyvalue-ca 0.2.1",
   "inputs": {
-    "as_of": "2026-10-15",
-    "case_sha256": "e6f59e14a631d54cad3f7d459ae91c5dcfb6406b3c7f2199959087d48ad3e843",
+    "as_of": "2026-12-11",
+    "case_sha256": "133c64d85ee5215b0e03f0779698ea6a741faac62107b1ee640e66df3d497759",
     "conventions": "standard",
-    "ledger_sha256": "06862dcb69837aca68bd2da2e629ceaf3d558ca719fb61178bccb316329698e6",
+    "ledger_sha256": "80bb11c47c2e1fa9dd6f291d61c3768228fddee74fad647416109f6e60fd404c",
     "min_legal_status": "enacted",
     "overrides_file": null,
     "seed": 20260929
   },
   "metrics": {
     "discount_rate": 0.08,
-    "irr": 0.085358,
-    "npv": 149866.69,
+    "irr": 0.087614,
+    "npv": 214520.37,
     "operating_years": [
       2027,
       2046
     ],
-    "payback_discounted_years": 18.68,
-    "payback_simple_years": 10.05
+    "payback_discounted_years": 18.17,
+    "payback_simple_years": 9.9
   },
   "overrides": [],
   "provenance": [
@@ -427,26 +427,32 @@
       }
     },
     {
-      "effective_from": "2026-08-19",
+      "effective_from": "2026-11-18",
       "id": "qc.spede.auction_obs",
       "legal_status": "observation",
       "overridden": false,
       "override_reason": null,
-      "retrieved": "2026-09-29",
+      "retrieved": "2026-12-11",
       "sources": [
         {
-          "publisher": "CARB and MELCCFP",
-          "retrieved": "2026-09-29",
-          "title": "California Cap-and-Invest Program and Qu\u00e9bec Cap-and-Trade System August 2026 Joint Auction #48 Summary Results Report",
-          "url": "https://ww2.arb.ca.gov/sites/default/files/2026-08/nc-aug_2026_summary_results_report.pdf"
+          "publisher": "CARB and MELCCPBFP",
+          "retrieved": "2026-12-11",
+          "title": "California Cap-and-Invest Program and Qu\u00e9bec Cap-and-Trade System November 2026 Joint Auction #49 Summary Results Report",
+          "url": "https://ww2.arb.ca.gov/sites/default/files/2026-11/nc-nov_2026_summary_results_report.pdf"
+        },
+        {
+          "publisher": "Gouvernement du Qu\u00e9bec",
+          "retrieved": "2026-12-11",
+          "title": "Results of the November 18, 2026 Qu\u00e9bec and California Carbon Markets Auction",
+          "url": "https://www.quebec.ca/en/news/actualites/detail/results-of-the-november-18-2026-quebec-and-california-carbon-markets-auction-73198"
         }
       ],
       "stale": false,
       "unit": "CAD/t",
       "used_in": "base",
       "value": {
-        "reserve": 38.81,
-        "settlement": 45.11
+        "reserve": 39.93,
+        "settlement": 46.99
       }
     },
     {
@@ -535,7 +541,7 @@
       "states": [
         {
           "go": true,
-          "npv": 763280.84,
+          "npv": 801797.92,
           "state": {
             "credit_scenario": "low",
             "itc_granted": true
@@ -543,7 +549,7 @@
         },
         {
           "go": true,
-          "npv": 979939.44,
+          "npv": 1044593.12,
           "state": {
             "credit_scenario": "base",
             "itc_granted": true
@@ -551,7 +557,7 @@
         },
         {
           "go": true,
-          "npv": 979939.44,
+          "npv": 1044593.12,
           "state": {
             "credit_scenario": "high",
             "itc_granted": true
@@ -559,7 +565,7 @@
         },
         {
           "go": false,
-          "npv": -66791.91,
+          "npv": -28274.83,
           "state": {
             "credit_scenario": "low",
             "itc_granted": false
@@ -567,7 +573,7 @@
         },
         {
           "go": true,
-          "npv": 149866.69,
+          "npv": 214520.37,
           "state": {
             "credit_scenario": "base",
             "itc_granted": false
@@ -575,7 +581,7 @@
         },
         {
           "go": true,
-          "npv": 149866.69,
+          "npv": 214520.37,
           "state": {
             "credit_scenario": "high",
             "itc_granted": false
@@ -586,22 +592,22 @@
     "monte_carlo": {
       "draws": 10000,
       "itc_probability": 0.6,
-      "mean": 378151.82,
-      "p10": -1369432.52,
-      "p50": 267445.13,
-      "p90": 2227099.5,
-      "p_npv_positive": 0.5798,
+      "mean": 434298.53,
+      "p10": -1330364.76,
+      "p50": 321127.59,
+      "p90": 2300867.7,
+      "p_npv_positive": 0.593,
       "seed": 20260929
     },
     "sensitivity": {
-      "base_npv": 149866.69,
+      "base_npv": 214520.37,
       "rows": [
         {
           "decision_changes": true,
           "high_input": 1.3,
           "low_input": 0.7,
-          "npv_high": 1269507.74,
-          "npv_low": -969774.35,
+          "npv_high": 1334161.42,
+          "npv_low": -905120.67,
           "swing": 2239282.09,
           "variable": "gas_price"
         },
@@ -609,8 +615,8 @@
           "decision_changes": true,
           "high_input": 1.3,
           "low_input": 0.7,
-          "npv_high": -455951.99,
-          "npv_low": 755685.38,
+          "npv_high": -391298.31,
+          "npv_low": 820339.06,
           "swing": 1211637.37,
           "variable": "electricity_price"
         },
@@ -618,17 +624,17 @@
           "decision_changes": true,
           "high_input": 0.1,
           "low_input": 0.06,
-          "npv_high": -363267.76,
-          "npv_low": 807509.04,
-          "swing": 1170776.8,
+          "npv_high": -309371.87,
+          "npv_low": 886230.81,
+          "swing": 1195602.68,
           "variable": "discount_rate"
         },
         {
           "decision_changes": true,
           "high_input": 1.2,
           "low_input": 0.8,
-          "npv_high": -422909.43,
-          "npv_low": 722642.82,
+          "npv_high": -358255.75,
+          "npv_low": 787296.5,
           "swing": 1145552.25,
           "variable": "capex"
         },
@@ -636,24 +642,24 @@
           "decision_changes": true,
           "high_input": 1.3,
           "low_input": 0.7,
-          "npv_high": 615270.01,
-          "npv_low": -315536.63,
-          "swing": 930806.64,
+          "npv_high": 699319.8,
+          "npv_low": -270279.05,
+          "swing": 969598.85,
           "variable": "credit_price"
         },
         {
           "decision_changes": false,
           "high_input": 1.2,
           "low_input": 0.8,
-          "npv_high": 99799.03,
-          "npv_low": 199934.35,
+          "npv_high": 164452.71,
+          "npv_low": 264588.03,
           "swing": 100135.32,
           "variable": "opex"
         }
       ]
     }
   },
-  "run_hash": "3f628adc3e365d4a3f602ef07b73d0c739f762ad874917363e5fa2faedd6fcd3",
+  "run_hash": "20aebe7614162a982a8313e59b8ffee384b9dd67ed0ff4b2adb3985efe19f6af",
   "schema": "pv.results/v1",
   "tax": {
     "cca_class": "8",
@@ -671,23 +677,23 @@
       "step": "Base (no policy)"
     },
     {
-      "delta": 1551344.4,
-      "npv": 149866.69,
+      "delta": 1615998.08,
+      "npv": 214520.37,
       "step": "+ carbon value"
     },
     {
       "delta": 0.0,
-      "npv": 149866.69,
+      "npv": 214520.37,
       "step": "+ ITC"
     },
     {
       "delta": 0.0,
-      "npv": 149866.69,
+      "npv": 214520.37,
       "step": "+ CCA timing (expensing / class)"
     },
     {
       "delta": 0.0,
-      "npv": 149866.69,
+      "npv": 214520.37,
       "step": "+ CCfD"
     }
   ],

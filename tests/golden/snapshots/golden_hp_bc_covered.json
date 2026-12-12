@@ -4,7 +4,7 @@
       "base": 110.79,
       "high": 161.92,
       "low": 110.79,
-      "upper_bound_headline": 123.08
+      "upper_bound_headline": 121.83
     },
     "breakeven_flat": 45.55,
     "breakeven_position": "below the realizable band: GO even at the low credit price",
@@ -62,10 +62,10 @@
   },
   "engine": "policyvalue-ca 0.2.1",
   "inputs": {
-    "as_of": "2026-10-15",
-    "case_sha256": "a42745217a88a946c0c819bbcc22df8e0552e2a7fdd03c21abf78fb4ac508991",
+    "as_of": "2026-12-11",
+    "case_sha256": "2fe6481c3ff1a034a31811097b3e59f5473666d3dca120b3914b02c4588a1e44",
     "conventions": "standard",
-    "ledger_sha256": "06862dcb69837aca68bd2da2e629ceaf3d558ca719fb61178bccb316329698e6",
+    "ledger_sha256": "80bb11c47c2e1fa9dd6f291d61c3768228fddee74fad647416109f6e60fd404c",
     "min_legal_status": "enacted",
     "overrides_file": null,
     "seed": 20260929
@@ -89,13 +89,19 @@
       "legal_status": "observation",
       "overridden": false,
       "override_reason": null,
-      "retrieved": "2026-09-29",
+      "retrieved": "2026-12-11",
       "sources": [
         {
           "publisher": "CarbonCredits.com",
-          "retrieved": "2026-09-29",
+          "retrieved": "2026-12-11",
           "title": "Canada's Carbon Pricing Reset in 2026: Will Industry Step Up or Stall Climate Progress?",
           "url": "https://carboncredits.com/canadas-carbon-pricing-reset-in-2026-will-industry-step-up-or-stall-climate-progress/"
+        },
+        {
+          "publisher": "Climate Decode",
+          "retrieved": "2026-12-11",
+          "title": "Evolving Carbon Pricing in Canada 2026",
+          "url": "https://climate-decode.com/insights/canadian-carbon-pricing-series/evolving-carbon-pricing-canada"
         }
       ],
       "stale": false,
@@ -139,7 +145,7 @@
       "legal_status": "announced",
       "overridden": false,
       "override_reason": null,
-      "retrieved": "2026-09-29",
+      "retrieved": "2026-12-11",
       "sources": [
         {
           "publisher": "International Carbon Action Partnership (ICAP)",
@@ -158,6 +164,18 @@
           "retrieved": "2026-09-29",
           "title": "Canada publishes new carbon price trajectory",
           "url": "https://icapcarbonaction.com/en/news/canada-publishes-new-carbon-price-trajectory"
+        },
+        {
+          "publisher": "Environment and Climate Change Canada",
+          "retrieved": "2026-12-11",
+          "title": "The federal carbon pollution pricing benchmark",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/carbon-pollution-pricing-federal-benchmark-information.html"
+        },
+        {
+          "publisher": "Government of Canada and Government of Alberta",
+          "retrieved": "2026-12-11",
+          "title": "Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025",
+          "url": "https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf"
         }
       ],
       "stale": false,
@@ -166,7 +184,13 @@
       "value": {
         "2026": 95,
         "2027": 100,
+        "2028": 100,
+        "2029": 100,
         "2030": 115,
+        "2031": 118,
+        "2032": 121,
+        "2033": 124,
+        "2034": 127,
         "2035": 130,
         "2040": 140
       }
@@ -776,7 +800,7 @@
       ]
     }
   },
-  "run_hash": "63386b345bac6a7132135893dd79d79084558dd20a4290893eab07531fae3123",
+  "run_hash": "6f469a0efa6e1cfd995952dc50c702a70d93be7ed44c86ae954f805d28b4dc66",
   "schema": "pv.results/v1",
   "tax": {
     "cca_class": "43.1",

@@ -8,7 +8,7 @@ from pv.cashflow import Model, build
 from pv.ledger import load_ledger
 
 LEDGER = load_ledger()
-AS_OF = dt.date(2026, 10, 15)
+AS_OF = dt.date(2026, 12, 11)
 
 
 def ov(record: str, value: Any) -> dict[str, Any]:

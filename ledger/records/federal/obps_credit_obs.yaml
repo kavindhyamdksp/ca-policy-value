@@ -18,7 +18,7 @@ records:
     title: 'Canada''s Carbon Pricing Reset in 2026: Will Industry Step Up or Stall Climate Progress?'
     publisher: CarbonCredits.com
     published: 2025-12-01
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: section on federal OBPS markets (ClearBlue Markets commentary)
     excerpt: cheap carbon offset credits from Alberta's TIER have lowered prices. Now, they can be as low as about
       CAD 37.50 per tonne.
@@ -26,5 +26,5 @@ records:
   notes: 'Phrased as ''as low as about'' CAD 37.50 (a low-end quote, not an assessed index); the article attributes
     market commentary to ClearBlue Markets but gives no specific observation date, so effective_from is the article
     date (page also shows ''Updated: November 28, 2025'').'
-  recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
