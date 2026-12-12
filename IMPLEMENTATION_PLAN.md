@@ -153,7 +153,7 @@ Updates in ledger-v2026.12.0 (2026-12-11, scheduled re-verification):
 
 | # | Change | Why |
 |---|---|---|
-| D19 | `supersedes: <own id>` is implemented: such an entry replaces earlier-recorded entries of the same id and legal status in views that can see it; replaced entries stay in the file, exempt from the overlap check, freshness SLAs, the review queue and drift's record diff. Re-verification without a change bumps source `retrieved` only and keeps `recorded_at` | Editing a value in place with a new `recorded_at` hid the record from every case with an earlier `as_of` (saved October cases failed with "record unavailable"; independent review pvledger-202612-r1). SPEC FR-1 already lists `supersedes` |
+| D19 | `supersedes: <own id>` is implemented: an entry replaces earlier-recorded entries with the same id, legal status and `effective_from` in views that can see it (a validator error if none matches). Replaced entries, and observations followed by a later observation of the same id, stay in the file as history: exempt from the overlap check, freshness SLAs, the review queue and drift's record diff, still value-checked, and marked `current: false` in the ledger export. Re-verification without a change bumps source `retrieved` only and keeps `recorded_at`. Due lists only see entries recorded by their date | Editing a value in place with a new `recorded_at` hid the record from every case with an earlier `as_of` (saved October cases failed with "record unavailable"; independent reviews pvledger-202612-r1/r2). SPEC FR-1 already lists `supersedes` |
 
 ### 2.6 v0.2.0 engineering record (M8, 2026-09-30)
 

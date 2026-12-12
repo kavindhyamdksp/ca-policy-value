@@ -16,7 +16,7 @@ from typing import Any
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from pv import __version__
-from pv.ledger import FRESHNESS_SLA_DAYS, PRIMARY, Ledger, Record, current_records
+from pv.ledger import FRESHNESS_SLA_DAYS, PRIMARY, Ledger, Record, due_records
 
 EXPORT_SCHEMA = "pv.ledger-export/v1"
 
@@ -40,9 +40,9 @@ def days_left(r: Record, as_of: dt.date) -> int:
 def review_queue(ledger: Ledger, as_of: dt.date, within_days: int) -> list[dict[str, Any]]:
     """Entries due for re-verification within `within_days` (stale ones first), with their sources."""
     rows = []
-    current = {id(r) for r in current_records(ledger.records)}
+    due = {id(r) for r in due_records(r for r in ledger.records if r.recorded_at <= as_of)}
     for r in _sorted(ledger):
-        if id(r) not in current:
+        if id(r) not in due:  # not yet recorded on as_of, replaced, or an earlier observation
             continue
         left = days_left(r, as_of)
         if left <= within_days:
@@ -79,7 +79,8 @@ def sla_history(ledger_on: Callable[[dt.date], Ledger | None], as_of: dt.date, d
             missing += 1
             clean.append(False)
             continue
-        ids = sorted({r.id for r in current_records(led.records) if r.is_stale(d)})
+        recorded = (r for r in led.records if r.recorded_at <= d)
+        ids = sorted({r.id for r in due_records(recorded) if r.is_stale(d)})
         if ids:
             stale_days.append({"date": d.isoformat(), "stale": ids})
         clean.append(not ids)
@@ -94,15 +95,21 @@ def sla_history(ledger_on: Callable[[dt.date], Ledger | None], as_of: dt.date, d
     }
 
 
-def _row(r: Record, as_of: dt.date) -> dict[str, Any]:
+def _row(r: Record, as_of: dt.date, current: set[int]) -> dict[str, Any]:
     d = r.model_dump(mode="json")
     d["file"] = r.file
     d["days_left"] = days_left(r, as_of)
     d["has_primary_source"] = r.has_primary
+    d["current"] = id(r) in current  # False: replaced, or an earlier observation (history)
     return d
 
 
+def _current(ledger: Ledger) -> set[int]:
+    return {id(r) for r in due_records(ledger.records)}
+
+
 def ledger_json(ledger: Ledger, as_of: dt.date) -> str:
+    cur = _current(ledger)
     payload = {
         "schema": EXPORT_SCHEMA,
         "engine": f"policyvalue-ca {__version__}",
@@ -110,7 +117,7 @@ def ledger_json(ledger: Ledger, as_of: dt.date) -> str:
         "ledger_sha256": ledger.digest,
         "as_of": as_of.isoformat(),
         "licence": "CC BY 4.0 (data), with OGL-Canada attributions — see ledger/LICENSE",
-        "records": [_row(r, as_of) for r in _sorted(ledger)],
+        "records": [_row(r, as_of, cur) for r in _sorted(ledger)],
     }
     return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -132,6 +139,7 @@ CSV_COLUMNS = (
     "days_left",
     "primary_source_url",
     "recorded_at",
+    "current",
 )
 
 
@@ -139,6 +147,7 @@ def ledger_csv(ledger: Ledger, as_of: dt.date) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(CSV_COLUMNS)
+    cur = _current(ledger)
     for r in _sorted(ledger):
         primary = next((s.url for s in r.sources if s.source_type in PRIMARY), r.sources[0].url)
         w.writerow(
@@ -159,13 +168,15 @@ def ledger_csv(ledger: Ledger, as_of: dt.date) -> str:
                 days_left(r, as_of),
                 primary,
                 r.recorded_at.isoformat(),
+                "yes" if id(r) in cur else "no",
             ]
         )
     return buf.getvalue()
 
 
 def ledger_html(ledger: Ledger, as_of: dt.date) -> str:
-    rows = [_row(r, as_of) for r in _sorted(ledger)]
+    cur = _current(ledger)
+    rows = [_row(r, as_of, cur) for r in _sorted(ledger)]
     return _HTML.get_template("ledger.html.j2").render(
         rows=rows,
         version=ledger.version,

@@ -187,20 +187,36 @@ def default_ledger_dir() -> Path:
     return Path(str(resources.files("pv") / "_ledger"))
 
 
+def _period(r: Record) -> tuple[str, str, dt.date]:
+    return (r.id, r.legal_status, r.effective_from)
+
+
 def current_records(records: Iterable[Record]) -> list[Record]:
     """Entries not replaced by a later recording.
 
-    An entry with `supersedes: <its own id>` replaces every entry of the same id and legal status recorded
-    before it. Replaced entries stay in the file (history for earlier `as_of` views) but are skipped by views
-    that can see the replacement, by the overlap check and by freshness SLAs.
+    An entry with `supersedes: <its own id>` replaces the entries with the same id, legal status and
+    `effective_from` that were recorded before it (a correction of the same period). Replaced entries stay
+    in the file as history for earlier `as_of` views, and are skipped by views that can see the replacement
+    and by the overlap check. A change of legal status or period is a new entry, not a supersession.
     """
     recs = list(records)
-    latest: dict[tuple[str, str], dt.date] = {}
+    latest: dict[tuple[str, str, dt.date], dt.date] = {}
     for r in recs:
         if r.supersedes == r.id:
-            key = (r.id, r.legal_status)
+            key = _period(r)
             latest[key] = max(latest.get(key, r.recorded_at), r.recorded_at)
-    return [r for r in recs if not r.recorded_at < latest.get((r.id, r.legal_status), r.recorded_at)]
+    return [r for r in recs if r.recorded_at >= latest.get(_period(r), r.recorded_at)]
+
+
+def due_records(records: Iterable[Record]) -> list[Record]:
+    """Entries subject to freshness SLAs: current entries, except point observations that a later observation
+    of the same id follows (they are history, like a superseded entry)."""
+    cur = current_records(records)
+    latest_obs: dict[str, dt.date] = {}
+    for r in cur:
+        if r.legal_status == "observation":
+            latest_obs[r.id] = max(latest_obs.get(r.id, r.effective_from), r.effective_from)
+    return [r for r in cur if r.legal_status != "observation" or r.effective_from == latest_obs[r.id]]
 
 
 @dataclass(frozen=True)
@@ -455,6 +471,7 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
     errs = list(ledger.errors)
     groups: dict[tuple[str, str], list[Record]] = {}
     current = {id(r) for r in current_records(ledger.records)}
+    due = {id(r) for r in due_records(ledger.records)}
     for r in ledger.records:
         where = f"{r.file}:{r.id}"
         if r.unit not in UNITS:
@@ -476,18 +493,20 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
             errs.append(f"{where}: recorded_at in the future")
         if r.legal_status in ("enacted", "in_force") and not r.has_primary:
             errs.append(f"{where}: {r.legal_status} record needs a primary source")
-        if r.supersedes is not None and r.supersedes != r.id:
-            errs.append(f"{where}: supersedes must name the entry's own id ({r.supersedes!r})")
-        if id(r) not in current:
-            continue  # replaced by a later recording: kept for history, exempt from overlap and freshness
-        if r.is_stale(today):
+        if r.supersedes is not None:
+            if r.supersedes != r.id:
+                errs.append(f"{where}: supersedes must name the entry's own id ({r.supersedes!r})")
+            elif not any(_period(x) == _period(r) and x.recorded_at < r.recorded_at for x in ledger.records):
+                errs.append(f"{where}: supersedes matches no earlier entry of this status and effective_from")
+        if id(r) in due and r.is_stale(today):  # replaced entries and earlier observations are history
             sla = FRESHNESS_SLA_DAYS[r.freshness]
             errs.append(f"{where}: stale — retrieved {r.retrieved}, SLA {sla} days ({r.freshness})")
         if isinstance(r.value, dict) and r.unit != "text":
             for k, v in r.value.items():
                 if isinstance(v, bool):
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
-        groups.setdefault((r.id, r.legal_status), []).append(r)
+        if id(r) in current:
+            groups.setdefault((r.id, r.legal_status), []).append(r)
     for (rid, status), recs in groups.items():
         if status == "observation":  # point observations may accumulate
             continue

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from pv.case import Case, load_case, with_overrides
-from pv.ledger import Ledger, LedgerError, Override, Record, current_records
+from pv.ledger import Ledger, LedgerError, Override, Record, due_records
 from pv.results import evaluate
 
 
@@ -24,8 +24,8 @@ def diff_ledgers(a: Ledger, b: Ledger) -> list[dict[str, Any]]:
     ids = sorted({r.id for r in a.records} | {r.id for r in b.records})
     out: list[dict[str, Any]] = []
     for rid in ids:
-        ra = sorted((r for r in current_records(a.records) if r.id == rid), key=_key)
-        rb = sorted((r for r in current_records(b.records) if r.id == rid), key=_key)
+        ra = sorted((r for r in due_records(a.records) if r.id == rid), key=_key)
+        rb = sorted((r for r in due_records(b.records) if r.id == rid), key=_key)
         before = [_brief(r) for r in ra]
         after = [_brief(r) for r in rb]
         if before == after:

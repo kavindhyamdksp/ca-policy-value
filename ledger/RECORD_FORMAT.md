@@ -36,5 +36,10 @@ Rules
 Re-verification (maintainers)
 - Value and status unchanged: add or re-date sources (`retrieved`), update notes; keep `recorded_at`. A
   re-dated source must have its excerpt re-confirmed on the page fetched that day; otherwise leave its date.
-- Value or status changed: keep the old entry untouched and append a new entry with today's `recorded_at` and
-  `supersedes: <the same id>`. Views dated before today still see the old entry; later views see the new one.
+- Corrected or updated value for the same period and status: keep the old entry untouched and append a new
+  entry with the same `legal_status` and `effective_from`, today's `recorded_at` and `supersedes: <the same id>`.
+  Views dated before today still see the old entry; later views see the new one.
+- New market observation: append a new `observation` entry with its own `effective_from` (no `supersedes`);
+  earlier observations of the id stay as history and no longer count for freshness.
+- Status change (e.g. announced → enacted, repeal) or a new period: append a new entry with that status or
+  period (no `supersedes`); the loader already prefers the higher status and the later period.

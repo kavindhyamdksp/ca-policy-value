@@ -67,7 +67,7 @@
     "as_of": "2026-12-11",
     "case_sha256": "133c64d85ee5215b0e03f0779698ea6a741faac62107b1ee640e66df3d497759",
     "conventions": "standard",
-    "ledger_sha256": "9c74f866e80da6433eb9b8c05033ebeacb466d0cf8b8eb5933e7f2a331441d52",
+    "ledger_sha256": "6c66a60c61d0df79fed260998bd4c8e05e8518eb4620720974fcdf7c00777765",
     "min_legal_status": "enacted",
     "overrides_file": null,
     "seed": 20260929
@@ -659,7 +659,7 @@
       ]
     }
   },
-  "run_hash": "dfdbe10e2f3ea42b6b001c6cfc5000355ea77f4d974bdc17f5e334a9d638ad5c",
+  "run_hash": "e8526c6436e53c5d1258f193be2c6766551fca0d3dba871831313693cd101763",
   "schema": "pv.results/v1",
   "tax": {
     "cca_class": "8",

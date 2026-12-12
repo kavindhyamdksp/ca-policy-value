@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ import pytest
 from pv import export
 from pv.case import load_case
 from pv.drift import diff_ledgers
-from pv.ledger import current_records, load_ledger, validate
+from pv.ledger import current_records, due_records, load_ledger, validate
 from pv.results import evaluate
 from tests.conftest import rec, src, write_ledger
 
@@ -50,6 +51,83 @@ def test_without_supersedes_the_pair_overlaps(tmp_path: Path) -> None:
 def test_supersedes_must_name_its_own_id(tmp_path: Path) -> None:
     errs = validate(load_ledger(_pair(tmp_path, supersedes="fed.other")), DEC)
     assert any("supersedes must name the entry's own id" in e for e in errs)
+
+
+def test_supersedes_needs_same_status_and_period(tmp_path: Path) -> None:
+    """A repeal or a different period is a new entry, never a supersession (review r2)."""
+    old = rec("fed.x", 1, recorded_at="2026-09-29")
+    repeal = rec("fed.x", 0, legal_status="repealed", recorded_at="2026-12-11", supersedes="fed.x")
+    led = load_ledger(write_ledger(tmp_path, [old, repeal]))
+    assert any("supersedes matches no earlier entry" in e for e in validate(led, DEC))
+    assert len(current_records(led.records)) == 2  # nothing hidden by a non-matching supersedes
+
+
+def test_correcting_one_period_keeps_the_others(tmp_path: Path) -> None:
+    a = rec(
+        "fed.x",
+        {"2027": 100},
+        effective_from="2027-01-01",
+        effective_to="2027-12-31",
+        recorded_at="2026-09-29",
+    )
+    b = rec("fed.x", {"2028": 100}, effective_from="2028-01-01", recorded_at="2026-09-29")
+    b2 = rec(
+        "fed.x", {"2028": 105}, effective_from="2028-01-01", recorded_at="2026-12-11", supersedes="fed.x"
+    )
+    led = load_ledger(write_ledger(tmp_path, [a, b, b2]))
+    assert validate(led, DEC) == []
+    assert led.view(DEC, "announced").series("fed.x") == {2027: 100.0, 2028: 105.0}
+    assert led.view(OCT, "announced").series("fed.x") == {2027: 100.0, 2028: 100.0}
+
+
+def test_replaced_entries_are_still_value_checked(tmp_path: Path) -> None:
+    bad = rec("fed.x", {"2027": True}, recorded_at="2026-09-29")
+    new = rec("fed.x", {"2027": 1}, recorded_at="2026-12-11", supersedes="fed.x")
+    errs = validate(load_ledger(write_ledger(tmp_path, [bad, new])), DEC)
+    assert any("is boolean" in e for e in errs)
+
+
+def _observations(tmp: Path) -> Path:
+    kw = {"legal_status": "observation", "freshness": "market_observation"}
+    aug = rec("qc.x", {"settlement": 45}, effective_from="2026-08-19", recorded_at="2026-09-29", **kw)
+    nov = rec(
+        "qc.x",
+        {"settlement": 47},
+        effective_from="2026-11-18",
+        recorded_at="2026-12-11",
+        sources=[src(retrieved="2026-12-11")],
+        **kw,
+    )
+    return write_ledger(tmp, [aug, nov])
+
+
+def test_earlier_observations_are_history_for_freshness(tmp_path: Path) -> None:
+    led = load_ledger(_observations(tmp_path))
+    jan = dt.date(2027, 1, 8)  # the August entry is past its 100-day SLA, the November one is not
+    assert validate(led, jan) == []
+    assert [r.effective_from for r in due_records(led.records)] == [dt.date(2026, 11, 18)]
+    assert led.view(DEC).get("qc.x").value == {"settlement": 47}
+
+
+def test_review_queue_only_sees_entries_recorded_by_its_date(tmp_path: Path) -> None:
+    led = load_ledger(_observations(tmp_path))
+    (row,) = export.review_queue(led, OCT, 100)
+    assert row["effective_from"] == "2026-08-19" and row["days_left"] == 84
+    (row,) = export.review_queue(led, DEC, 400)
+    assert row["effective_from"] == "2026-11-18"
+
+
+def test_export_marks_history(tmp_path: Path) -> None:
+    led = load_ledger(_observations(tmp_path))
+    jan = dt.date(2027, 1, 8)
+    rows = json.loads(export.ledger_json(led, jan))["records"]
+    assert [(r["effective_from"], r["current"]) for r in rows] == [
+        ("2026-08-19", False),
+        ("2026-11-18", True),
+    ]
+    html = export.ledger_html(led, jan)
+    assert 'class="history"' in html and "stale (" not in html
+    assert export.ledger_csv(led, jan).splitlines()[1].endswith(",no")
 
 
 def test_drift_compares_current_entries(tmp_path: Path) -> None:

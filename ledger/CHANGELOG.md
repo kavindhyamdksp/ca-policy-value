@@ -5,23 +5,25 @@ Run `pv drift --from <old tag> --to <new tag>` to see the decision impact on sav
 
 ## ledger-v2026.12.0 — 2026-12-11
 
-40 entries / 36 record ids (3 superseded entries kept for history). Scheduled re-verification of the 12 records
-due 2027-01-07 (100-day SLA). Each record's sources were re-fetched on 2026-12-11; a source is re-dated only where
-its excerpt was re-confirmed (the ICAP benchmark excerpts and the paywalled *The Logic* article keep 2026-09-29).
-Decision impact on the golden cases (`pv drift --from ledger-v2026.10.2`): no flips; `golden_hp_qc` base NPV
-+$64,654 (149,867 → 214,520, still GO) from the new auction settlement; AB and BC base NPVs unchanged (the
-headline path only moves the upper-bound band: levelized 123.08 → 121.83 $/t). Cases dated before 2026-12-11
-still see the October entries and reproduce their October results.
+40 entries / 36 record ids (3 earlier entries kept as history). Scheduled re-verification of the 12 records
+due 2027-01-07 (100-day SLA). Their sources were re-fetched on 2026-12-11, and a source was re-dated only where
+its excerpt was re-confirmed on that day's page. These keep their 2026-09-29 date: the three ICAP excerpts in
+`fed.carbon.benchmark_path`, the Finance submissions-paragraph excerpt in `fed.ct_itc.domestic_content`, and the
+paywalled *The Logic* article in `fed.cgf.ccfd`. Decision impact on the golden cases (`pv drift --from
+ledger-v2026.10.2`): no flips; `golden_hp_qc` base NPV +$64,654 (149,867 → 214,520, still GO) from the new
+auction settlement; AB and BC base NPVs unchanged (the headline path only moves the upper-bound band: levelized
+123.08 → 121.83 $/t). Cases dated before 2026-12-11 still see the October entries and reproduce their October
+results.
 
-Changed (new entry with `supersedes`; the previous entry is kept)
-- `qc.spede.auction_obs`: November 2026 Joint Auction #49 (held 2026-11-18, report 2026-11-25) replaces #48:
-  settlement C$45.11 → C$46.99, reserve C$38.81 → C$39.93 (USD 32.88 / 27.94 at 1.4291 CAD/USD). Primary:
+Changed (new entries; the previous entries are kept as history)
+- `qc.spede.auction_obs` (new observation entry): November 2026 Joint Auction #49 (held 2026-11-18, report
+  2026-11-25) follows #48: settlement C$45.11 → C$46.99, reserve C$38.81 → C$39.93 (USD 32.88 / 27.94 at 1.4291 CAD/USD). Primary:
   CARB/MELCCPBFP summary results report, Table 4; Québec news release.
-- `fed.carbon.benchmark_path` (still announced; confidence medium → high): 2028–2029 = 100 and 2031–2034 =
-  118/121/124/127 added from primary sources (canada.ca federal benchmark page, May 15, 2026 trajectory; Canada–
+- `fed.carbon.benchmark_path` (`supersedes`; still announced; confidence medium → high): 2028–2029 = 100 and
+  2031–2034 = 118/121/124/127 added from primary sources (canada.ca federal benchmark page, May 15, 2026 trajectory; Canada–
   Alberta Implementation Agreement s. 1.2.1.1). Before, 2028–2029 were linearly interpolated (105/110). The full
   updated benchmark has not been published; GGPPA Schedule 4 could not be re-fetched (DNS failure).
-- `fed.ct_itc.domestic_content` (still proposed; effective_from 2026-11-05): Budget 2026 proposes a domestic
+- `fed.ct_itc.domestic_content` (`supersedes`; still proposed): Budget 2026 proposes a domestic
   content **bonus** of up to 10 points (CT ITC) and 5 points (CE ITC), parameters set after a 60-day
   consultation. Not used by the kernel.
 
@@ -37,9 +39,11 @@ Re-verified (value, status and `recorded_at` unchanged; sources re-dated or adde
   re-confirmed; no newer dated public price found (Climate Decode 2026-07-03 repeats the BC ~$65 figure).
 - `fed.cgf.ccfd` — Finance release re-confirmed; no change to the $7B allocation found.
 
-Kernel/tooling (D19): `supersedes` is implemented (see RECORD_FORMAT.md, "Re-verification"). Golden cases and
-case templates move to `as_of: 2026-12-11`; SLA/queue tests derive their dates from the ledger; a regression test
-checks that the golden cases at `as_of: 2026-10-15` still reproduce their October NPVs.
+Kernel/tooling (D19): `supersedes` is implemented for corrections of the same status and period, and earlier
+observations count as history (see RECORD_FORMAT.md, "Re-verification"). The ledger export gains a `current`
+field/column. Golden cases and case templates move to `as_of: 2026-12-11`; SLA/queue tests derive their dates
+from the ledger; a regression test checks that the golden cases at `as_of: 2026-10-15` still reproduce their
+October NPVs.
 
 Not changed, for review
 - Budget 2026 also proposes extending the CT and CE ITCs to the end of 2040 (CT phase-out to 15% in 2040, not
