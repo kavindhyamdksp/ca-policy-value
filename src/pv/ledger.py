@@ -493,6 +493,8 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
                 errs.append(f"{where}: excerpt longer than 25 words ({s.url})")
         if r.recorded_at > today:
             errs.append(f"{where}: recorded_at in the future")
+        if r.legal_status == "observation" and r.effective_from > r.recorded_at:
+            errs.append(f"{where}: observation dated after it was recorded")
         if r.legal_status in ("enacted", "in_force") and not r.has_primary:
             errs.append(f"{where}: {r.legal_status} record needs a primary source")
         if r.supersedes is not None:
@@ -509,11 +511,15 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
         if id(r) in current:
             groups.setdefault((r.id, r.legal_status), []).append(r)
-    periods: set[tuple[str, str, dt.date]] = set()
-    for r in current_records(ledger.records):  # one current entry per id, status and effective_from
-        if _period(r) in periods:
-            errs.append(f"{r.file}:{r.id}: same status and effective_from recorded twice; use supersedes")
-        periods.add(_period(r))
+    dup: dict[int, Record] = {}
+    for day in sorted({r.recorded_at for r in ledger.records}):  # one current entry per period, on every day
+        periods: set[tuple[str, str, dt.date]] = set()
+        for r in current_records(x for x in ledger.records if x.recorded_at <= day):
+            if _period(r) in periods:
+                dup[id(r)] = r
+            periods.add(_period(r))
+    for r in dup.values():
+        errs.append(f"{r.file}:{r.id}: same status and effective_from recorded twice; use supersedes")
     seen: set[tuple[str, str, dt.date, dt.date]] = set()
     for r in ledger.records:
         key = (*_period(r), r.recorded_at)

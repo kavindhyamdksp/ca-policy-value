@@ -190,3 +190,33 @@ def test_same_period_twice_needs_supersedes(tmp_path: Path, order: int) -> None:
     a = load_ledger(write_ledger(tmp_path / "a", [first]))
     (row,) = diff_ledgers(a, led)
     assert [x["value"] for x in row["after"]] == [{"settlement": 49}]
+
+
+def test_unmarked_duplicate_is_rejected_even_after_a_later_correction(tmp_path: Path) -> None:
+    """Uniqueness holds on every recording date, not only after the last one (review r6)."""
+    kw = {"legal_status": "observation", "freshness": "market_observation", "effective_from": "2026-11-18"}
+    days = ("2026-12-12", "2026-12-13", "2026-12-14")
+    a, b, c = (
+        rec("qc.x", {"settlement": v}, recorded_at=d, sources=[src(retrieved=d)], **kw)
+        for v, d in zip((45, 49, 47), days, strict=True)
+    )
+    led = load_ledger(write_ledger(tmp_path, [a, b, {**c, "supersedes": "qc.x"}]))
+    assert any("recorded twice; use supersedes" in e for e in validate(led, dt.date(2026, 12, 14)))
+
+
+def test_observation_cannot_be_dated_after_its_recording(tmp_path: Path) -> None:
+    kw = {"legal_status": "observation", "freshness": "market_observation"}
+    obs = rec("qc.x", {"settlement": 49}, effective_from="2026-12-20", recorded_at="2026-12-13", **kw)
+    errs = validate(load_ledger(write_ledger(tmp_path, [obs])), dt.date(2026, 12, 21))
+    assert any("observation dated after it was recorded" in e for e in errs)
+
+
+def test_drift_sees_corrections_to_any_current_entry(tmp_path: Path) -> None:
+    kw = {"legal_status": "observation", "freshness": "market_observation"}
+    aug = rec("qc.x", {"settlement": 45}, effective_from="2026-08-19", recorded_at="2026-09-29", **kw)
+    nov = rec("qc.x", {"settlement": 47}, effective_from="2026-11-18", recorded_at="2026-12-11", **kw)
+    aug2 = {**aug, "value": {"settlement": 46}, "recorded_at": "2026-12-12", "supersedes": "qc.x"}
+    a = load_ledger(write_ledger(tmp_path / "a", [aug, nov]))
+    b = load_ledger(write_ledger(tmp_path / "b", [aug, nov, aug2]))
+    (row,) = diff_ledgers(a, b)
+    assert {"settlement": 46} in [x["value"] for x in row["after"]]

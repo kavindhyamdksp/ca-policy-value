@@ -39,8 +39,9 @@ Re-verification (maintainers)
 - Corrected or updated value for the same period and status: keep the old entry untouched and append a new
   entry with the same `legal_status` and `effective_from`, today's `recorded_at` and `supersedes: <the same id>`.
   Views dated before today still see the old entry; later views see the new one.
-- New market observation: append a new `observation` entry with its own `effective_from` (no `supersedes`);
-  earlier observations of the id stay as history and no longer count for freshness.
+- New market observation: append a new `observation` entry with its own `effective_from` (no `supersedes`),
+  dated no later than its `recorded_at`; earlier observations of the id stay as history and no longer count
+  for freshness.
 - Status upgrade (announced → proposed → enacted → in_force) or a new period: append a new entry with that
   status or period (no `supersedes`); the loader prefers the higher status and the later period.
 - Repeal or a downgrade is **not** expressible in the ledger yet: neither a `repealed` entry nor an
