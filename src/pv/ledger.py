@@ -471,8 +471,6 @@ def published_on(ref: str = "HEAD", repo: Path | None = None) -> Callable[[dt.da
 def validate(ledger: Ledger, today: dt.date) -> list[str]:
     """All integrity checks beyond the JSON schema. Returns human-readable errors (empty = valid)."""
     errs = list(ledger.errors)
-    groups: dict[tuple[str, str], list[Record]] = {}
-    current = {id(r) for r in current_records(ledger.records)}
     due = {id(r) for r in due_records(ledger.records)}
     for r in ledger.records:
         where = f"{r.file}:{r.id}"
@@ -509,15 +507,26 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
             for k, v in r.value.items():
                 if isinstance(v, bool):
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
-        if id(r) in current:
-            groups.setdefault((r.id, r.legal_status), []).append(r)
+    # An as-of view sees the entries recorded by its date, so the period rules hold on every recording date:
+    # a later correction does not repair a view dated before it.
     dup: dict[int, Record] = {}
-    for day in sorted({r.recorded_at for r in ledger.records}):  # one current entry per period, on every day
+    overlaps: dict[tuple[str, str], dt.date] = {}  # first recording date on which the periods overlap
+    for day in sorted({r.recorded_at for r in ledger.records}):
         periods: set[tuple[str, str, dt.date]] = set()
+        groups: dict[tuple[str, str], list[Record]] = {}
         for r in current_records(x for x in ledger.records if x.recorded_at <= day):
             if _period(r) in periods:
                 dup[id(r)] = r
             periods.add(_period(r))
+            if r.legal_status != "observation":  # point observations may accumulate
+                groups.setdefault((r.id, r.legal_status), []).append(r)
+        for group, recs in groups.items():
+            recs.sort(key=lambda r: r.effective_from)
+            if any(
+                a.effective_to is None or a.effective_to >= b.effective_from
+                for a, b in itertools.pairwise(recs)
+            ):
+                overlaps.setdefault(group, day)
     for r in dup.values():
         errs.append(f"{r.file}:{r.id}: same status and effective_from recorded twice; use supersedes")
     seen: set[tuple[str, str, dt.date, dt.date]] = set()
@@ -526,11 +535,6 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
         if key in seen:  # resolution would depend on file order
             errs.append(f"{r.file}:{r.id}: duplicate entry (same status, effective_from and recorded_at)")
         seen.add(key)
-    for (rid, status), recs in groups.items():
-        if status == "observation":  # point observations may accumulate
-            continue
-        recs = sorted(recs, key=lambda r: r.effective_from)
-        for a, b in itertools.pairwise(recs):
-            if a.effective_to is None or a.effective_to >= b.effective_from:
-                errs.append(f"{rid}: overlapping effective periods for status {status}")
+    for (rid, status), day in overlaps.items():
+        errs.append(f"{rid}: overlapping effective periods for status {status} (as recorded on {day})")
     return errs

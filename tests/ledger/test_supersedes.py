@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import json
 from pathlib import Path
@@ -10,8 +11,8 @@ import pytest
 
 from pv import export
 from pv.case import load_case
-from pv.drift import diff_ledgers
-from pv.ledger import current_records, due_records, load_ledger, validate
+from pv.drift import diff_ledgers, drift, render
+from pv.ledger import Ledger, current_records, due_records, load_ledger, validate
 from pv.results import evaluate
 from tests.conftest import rec, src, write_ledger
 
@@ -220,3 +221,48 @@ def test_drift_sees_corrections_to_any_current_entry(tmp_path: Path) -> None:
     b = load_ledger(write_ledger(tmp_path / "b", [aug, nov, aug2]))
     (row,) = diff_ledgers(a, b)
     assert {"settlement": 46} in [x["value"] for x in row["after"]]
+
+
+def test_overlap_is_rejected_on_every_recording_date(tmp_path: Path) -> None:
+    """A later correction cannot hide an overlap that an earlier view still shows (review r7)."""
+    old = rec("fed.x", 15, recorded_at="2026-09-29", effective_from="2026-01-01", effective_to="2034-12-31")
+    late = rec("fed.x", 10, recorded_at="2026-12-12", effective_from="2034-01-01", effective_to="2034-12-31")
+    fix = {**old, "effective_to": "2033-12-31", "recorded_at": "2026-12-13", "supersedes": "fed.x"}
+    errs = validate(load_ledger(write_ledger(tmp_path / "hidden", [old, late, fix])), dt.date(2026, 12, 13))
+    assert [e for e in errs if "overlapping effective periods" in e and "2026-12-12" in e]
+    # the same correction recorded with (or before) the new period leaves no overlapping view
+    ok = [old, {**late, "recorded_at": "2026-12-13"}, fix]
+    assert validate(load_ledger(write_ledger(tmp_path / "ok", ok)), dt.date(2026, 12, 13)) == []
+
+
+def test_drift_sees_an_end_date_correction(tmp_path: Path) -> None:
+    """effective_to decides whether a rate applies, so it is part of the record diff (review r7)."""
+    old = rec("fed.x", 15, recorded_at="2026-09-29", effective_from="2026-01-01", effective_to="2034-12-31")
+    fix = {**old, "effective_to": "2033-12-31", "recorded_at": "2026-12-11", "supersedes": "fed.x"}
+    a = load_ledger(write_ledger(tmp_path / "a", [old]))
+    b = load_ledger(write_ledger(tmp_path / "b", [old, fix]))
+    (row,) = diff_ledgers(a, b)
+    assert (row["change"], row["after"][0]["effective_to"]) == ("changed", "2033-12-31")
+    text = render({"from": "a", "to": "b", "record_changes": [row], "cases": [], "flips": []})
+    assert "to 2034-12-31" in text and "to 2033-12-31" in text
+
+
+def _with(led: Ledger, rid: str, eff: str, **change: object) -> Ledger:
+    """The ledger plus one correction, recorded a day after its last recording, of the entry (rid, eff)."""
+    day = max(r.recorded_at for r in led.records) + dt.timedelta(days=1)
+    (r,) = (x for x in current_records(led.records) if x.id == rid and x.effective_from.isoformat() == eff)
+    fixed = r.model_copy(update={**change, "recorded_at": day, "supersedes": rid})
+    return dataclasses.replace(led, records=(*led.records, fixed))
+
+
+def test_drift_lists_a_changed_record_only_for_cases_that_used_that_entry() -> None:
+    """The golden Quebec case uses the November auction; correcting August does not concern it (review r7)."""
+    led, case = load_ledger(), [ROOT / "cases" / "golden_hp_qc.yaml"]
+    rid = "qc.spede.auction_obs"
+    obs = {r.effective_from.isoformat(): r for r in current_records(led.records) if r.id == rid}
+    used = {eff: {**r.value, "settlement": r.value["settlement"] + 1} for eff, r in obs.items()}
+    aug = drift(case, led, _with(led, rid, "2026-08-19", value=used["2026-08-19"]))
+    assert [c["id"] for c in aug["record_changes"]] == [rid]
+    assert (aug["cases"][0]["npv_delta"], aug["cases"][0]["changed_records_used"]) == (0, [])
+    nov = drift(case, led, _with(led, rid, "2026-11-18", value=used["2026-11-18"]))
+    assert nov["cases"][0]["npv_delta"] != 0 and nov["cases"][0]["changed_records_used"] == [rid]
