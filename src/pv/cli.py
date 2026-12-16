@@ -21,6 +21,7 @@ from pv.ledger import (
     FRESHNESS_SLA_DAYS,
     LedgerError,
     Override,
+    due_records,
     load_ledger,
     load_ledger_at,
     published_on,
@@ -210,7 +211,9 @@ def ledger_show(
     """List ledger records, or show one record with its sources."""
     led = load_ledger(ledger)
     when = _date(as_of)
-    recs = [r for r in led.records if r.recorded_at <= when and (record_id is None or r.id == record_id)]
+    visible = [r for r in led.records if r.recorded_at <= when]
+    # one id: every visible entry, history included; list: current entries only
+    recs = [r for r in visible if r.id == record_id] if record_id else due_records(visible)
     if not recs:
         typer.echo(f"no record {record_id!r}", err=True)
         raise typer.Exit(1)

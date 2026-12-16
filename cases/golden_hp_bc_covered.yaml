@@ -1,6 +1,6 @@
 # Golden case 2 — the same heat pump at a BC OBPS-covered facility (validation Example 1, BC market).
 case_id: golden_hp_bc_covered
-as_of: 2026-10-15
+as_of: 2026-12-11
 min_legal_status: enacted
 facility:
   province: BC

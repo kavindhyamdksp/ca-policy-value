@@ -146,8 +146,8 @@ def test_qc_path_for_non_covered_site() -> None:
     )
     assert m.ci.kind == "qc"
     base = m.path("base")
-    # latest auction settlement (Aug 2026) escalated at 5% real + 0% inflation from 2026
-    assert base[0] == pytest.approx(45.11 * 1.05) and base[2] == pytest.approx(45.11 * 1.05**3)
+    # latest auction settlement (Nov 2026, #49) escalated at 5% real + 0% inflation from 2026
+    assert base[0] == pytest.approx(46.99 * 1.05) and base[2] == pytest.approx(46.99 * 1.05**3)
     assert np.array_equal(m.path("upper_bound_headline"), base)
 
 

@@ -120,7 +120,7 @@ def test_export_html_escapes_record_text(tmp_path: Path) -> None:
 
 
 def test_review_queue_orders_by_urgency() -> None:
-    later = TODAY + dt.timedelta(days=150)
+    later = max(r.retrieved for r in LEDGER.records) + dt.timedelta(days=101)  # past every 100-day SLA
     q = export.review_queue(LEDGER, later, within_days=0)
     assert q and all(r["days_left"] <= 0 for r in q)
     assert [r["days_left"] for r in q] == sorted(r["days_left"] for r in q)
@@ -138,7 +138,8 @@ def test_sla_history_counts_clean_days_ending_at_as_of() -> None:
     assert s["streak_days"] == 10 and s["met"] and s["stale_days"] == []
     s = export.sla_history(published, dt.date(2026, 10, 10), 60)
     assert s["streak_days"] == 10 and not s["met"] and s["days_without_ledger"] == 50
-    breach = dt.date(2027, 1, 7) + dt.timedelta(days=1)  # first day past the 100-day SLA
+    credit_obs = next(r for r in LEDGER.records if r.id == "ab.tier.credit_obs")
+    breach = credit_obs.retrieved + dt.timedelta(days=101)  # first day past the 100-day SLA
     s = export.sla_history(published, breach + dt.timedelta(days=2), 5)
     assert s["streak_days"] == 0 and not s["met"]
     assert s["stale_days"][0]["date"] == breach.isoformat()
@@ -182,7 +183,8 @@ def test_cli_schema_template_due_export(tmp_path: Path) -> None:
     r = runner.invoke(app, ["run", str(tpl), "--out", str(tmp_path / "o"), "--no-html"])
     assert r.exit_code == 0, r.output
 
-    r = runner.invoke(app, ["ledger", "due", "--as-of", "2027-03-01", "--within", "0"])
+    stale_on = (max(r.retrieved for r in LEDGER.records) + dt.timedelta(days=101)).isoformat()
+    r = runner.invoke(app, ["ledger", "due", "--as-of", stale_on, "--within", "0"])
     assert r.exit_code == 0 and "STALE" in r.output
     r = runner.invoke(app, ["ledger", "due", "--as-of", "2026-09-30", "--json"])
     assert r.exit_code == 0 and isinstance(json.loads(r.output), list)

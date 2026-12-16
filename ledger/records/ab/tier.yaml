@@ -72,23 +72,40 @@ records:
     title: 'Canada: Alberta revises industrial carbon prices'
     publisher: EY Global Tax News
     published: 2026-06-03
-    retrieved: 2026-09-29
-    locator: 'Table: Industrial carbon pricing, rows 2027-2040'
-    excerpt: 2036–2040 | Annual increases of 1.5% to reach CA$140 cap in 2040
+    retrieved: 2026-12-11
+    locator: 'Industrial carbon pricing: table rows 2027-2035 (Year | Charge per CO2e ton) and the sentence after it'
+    excerpt: Starting in 2036, rates will increase by 1.5% annually in accordance with an inflationary escalator
     source_type: secondary
   - url: https://www.blakes.com/insights/implementation-of-the-canada-alberta-mou-key-takeaways-for-carbon-markets-in-alberta/
     title: 'Implementation of the Canada-Alberta MOU: Key Takeaways for Carbon Markets in Alberta'
     publisher: Blake, Cassels & Graydon LLP
     published: 2026-05-28
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: TIER headline price schedule
     excerpt: annual increases of C$3 to reach C$130 by 2035
     source_type: secondary
-  notes: '2027-2035 read row by row from EY table (Blakes and Osler agree: C$100 2027-2029, C$115 2030, +C$3/yr
-    to C$130 in 2035). 2036-2039 are not stated as figures; sources give 1.5%/yr escalation to C$140 in 2040, so
-    only 2040 is recorded.'
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.2.1.1 Policy Price on Carbon (Headline Price), list 2026-2035
+    excerpt: $100 in 2027; $100 in 2028; $100 in 2029; $115 in 2030; $118 in 2031;
+    source_type: primary_gov
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.2.1.1, post-2035 escalation
+    excerpt: Escalating 1.5% per year inflationary escalator starting in 2036 and ending at $140 in 2040.
+    source_type: primary_gov
+  notes: '2027-2035 read from the Implementation Agreement s. 1.2.1.1 (matches the EY table, Blakes and Osler: C$100 2027-2029,
+    C$115 2030, +C$3/yr to C$130 in 2035). 2036-2039 are not stated as figures (1.5%/yr escalation to C$140 in 2040),
+    so only 2040 is recorded. The Agreement calls this the Headline Price set through TIER; the fund credit price
+    itself is set by ministerial order (TIER Reg. s. 21(2)) and no order for 2027 was found as of 2026-12-11.'
   recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
 - id: ab.tier.dic_cap
   jurisdiction: AB
   instrument: tier
@@ -107,23 +124,33 @@ records:
     title: 'Implementation of the Canada-Alberta MOU: Key Takeaways for Carbon Markets in Alberta'
     publisher: Blake, Cassels & Graydon LLP
     published: 2026-05-28
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Direct investment credits
-    excerpt: 50% of eligible capital and 50% of operating costs directly attributable to the approved project, net
-      of any public financial support
+    excerpt: limiting eligible investment amounts to 50% of eligible capital and 50% of operating costs
     source_type: secondary
   - url: https://globaltaxnews.ey.com/news/2026-1180-canada-alberta-revises-industrial-carbon-prices
     title: 'Canada: Alberta revises industrial carbon prices'
     publisher: EY Global Tax News
     published: 2026-06-03
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Direct investment credits
-    excerpt: Credits will be limited to 50% of the eligible capital and up to 50% of operating costs
+    excerpt: up to 50% of operating costs directly attributable to the approved project
     source_type: secondary
-  notes: Cap applies separately to eligible capital and to operating costs, net of public financial support. effective_from
-    is the Blakes publication date used as an announcement-date proxy; no start date for the cap was fetched.
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.4.1.1 Direct Investment
+    excerpt: Eligible investment amounts for all projects will be limited to 50% of eligible capital and up to 50% of operating
+      costs
+    source_type: primary_gov
+  notes: Cap applies separately to eligible capital and to operating costs, net of government grants, TIER Fund support,
+    ITCs or other public financial support (Implementation Agreement s. 1.4.1.1). effective_from is the Blakes
+    publication date used as an announcement-date proxy. No regulation or Standard for Direct Investment implementing
+    the cap was found as of 2026-12-11.
   recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
 - id: ab.tier.threshold
   jurisdiction: AB
   instrument: tier

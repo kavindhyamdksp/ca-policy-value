@@ -18,12 +18,21 @@ records:
     title: 'Canada''s Carbon Pricing Reset in 2026: Will Industry Step Up or Stall Climate Progress?'
     publisher: CarbonCredits.com
     published: 2025-12-01
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: paragraph on British Columbia B.C. OBPS
     excerpt: Credits are trading at about CAD 65 per tonne, a discount compared with the regulatory level of CAD
       80.
     source_type: secondary
-  notes: Single secondary trade-press observation, approximate ('about'); no exchange or registry price cited. The
-    page shows publication 2025-12-01 with an update date of 2025-11-28, which is inconsistent.
+  - url: https://climate-decode.com/insights/canadian-carbon-pricing-series/evolving-carbon-pricing-canada
+    title: Evolving Carbon Pricing in Canada 2026
+    publisher: Climate Decode
+    published: 2026-07-03
+    retrieved: 2026-12-11
+    locator: section 5, BC OBPS
+    excerpt: Earned credits and BC offset units have traded around $65 against an $80 charge
+    source_type: secondary
+  notes: Secondary trade-press observation, approximate ('about'); no exchange or registry price cited. The
+    page shows publication 2025-12-01 with an update date of 2025-11-28, which is inconsistent. Climate Decode
+    (2026-07-03) repeats ~$65 without a trade date; treated as corroboration, not a new observation.
   recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

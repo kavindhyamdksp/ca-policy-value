@@ -28,7 +28,7 @@ records:
     title: 'Canada: Alberta revises industrial carbon prices'
     publisher: EY Global Tax News
     published: 2026-06-03
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: 'Table: Minimum transfer price for credits; paragraph on price floor regulation'
     excerpt: Alberta aims to enact the requisite 'price floor' regulation by 31 December 2026.
     source_type: secondary
@@ -36,12 +36,30 @@ records:
     title: 'Canada''s Carbon Pricing Reset: A New Trajectory and 2040 Outlook'
     publisher: GLJ Ltd.
     published: 2026-05-28
-    retrieved: 2026-09-29
+    retrieved: 2026-12-11
     locator: Alberta credit price floor
-    excerpt: Increasing $5 per year reaching $100 in 2039 then by $10 reaching $110 in 2040
+    excerpt: increasing from $60 per tonne in 2030 to $110 per tonne in 2040
     source_type: secondary
-  notes: Annual values read from EY table (2030 CA$60 through 2040 CA$110); GLJ confirms 2030 $60, 2035 $80, 2040
-    $110. Floor regulation targeted by 2026-12-31; Osler reports pre-regulation credits are grandfathered from the
-    floor.
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.2.3.5 Minimum Transfer Price for Credits, list 2030-2040
+    excerpt: $60 in 2030; $63 in 2031; $67 in 2032; $71 in 2033; $75 in 2034; $80 in 2035;
+    source_type: primary_gov
+  - url: https://open.alberta.ca/dataset/f49d6e65-5f8b-48c7-9ab2-1180c6e455e7/resource/d4fc724a-5a8f-465c-9e54-67b5af61aa84/download/implementation-agreement-mou-goc-goa-energy-collaboration.pdf
+    title: Implementation Agreement for the Canada-Alberta Memorandum of Understanding of November 27, 2025
+    publisher: Government of Canada and Government of Alberta
+    published: 2026-05-15
+    retrieved: 2026-12-11
+    locator: s. 1.2.3.4 grandfathering and enactment target
+    excerpt: Alberta intends to enact the Price Floor regulation by December 31, 2026, to enable the price floor to take
+      effect in 2030.
+    source_type: primary_gov
+  notes: Annual values read from the Implementation Agreement s. 1.2.3.5 (2030 $60 through 2040 $110; matches the EY
+    table); GLJ confirms the $60-$110 range. Still announced on 2026-12-11. The TIER Regulation consolidation
+    (current to AR 270/2025, 2025-12-03) has no price floor and no 2026 amendment was found. Enactment targeted by
+    2026-12-31; credits generated before enactment are grandfathered (s. 1.2.3.4). Re-check in January 2027.
   recorded_at: 2026-09-29
-  reviewer: source fetch 2026-09-29 (automated); human tax review pending
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending

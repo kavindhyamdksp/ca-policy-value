@@ -78,6 +78,7 @@ Resume: read this + AGENTS.md only, continue at the first unchecked item. Open g
 - [x] SPEC NFR: 72-state grid < 1 s test (was 12 states)
 - [ ] (user) make the repository public (G2 cannot start while private)
 - [ ] (maintainer) re-verify 12 records before 2027-01-07 and 18 before 2027-03-28 (plan §2.7)
+  - [x] 2026-12-11: 12 records due 2027-01-07 re-verified (ledger-v2026.12.0, PR #9; QC auction #49, benchmark path filled, AB floor still announced — re-check Jan 2027); D19 `supersedes` implemented after review r1
 
 - [ ] (user) M7 pilots: find ≥3 partners (docs/validation/pilot_kit.md) → G1 read-out
 - [ ] (user) tax review of ITC/CCA records
@@ -89,7 +90,7 @@ Resume: read this + AGENTS.md only, continue at the first unchecked item. Open g
 - ref.gas.delivered — no industrial $/GJ in OEB QRAM or FortisBC page; kernel: prices.natural_gas_gj required
 - fed.cca.expensing 2030–33 — RESOLVED 2026-10-06 (Reg. 1100(2) A.1 + 1104(4.01): 75% / 55%; Class 53 100%)
 - fed.ccus_itc.rates — RESOLVED 2026-10-06 (ITA s. 127.44(1): in_force)
-- Partial: fed.carbon.benchmark_path 2028–29/2031–39 not stated (linear interpolation)
+- Partial: fed.carbon.benchmark_path 2036–39 not stated (linear interpolation); 2028–29/2031–34 RESOLVED 2026-12-11 (canada.ca benchmark page)
 
 ## Deviations
 Recorded in IMPLEMENTATION_PLAN.md §2.5 (D1–D18). Biggest: D12 tax review not done; D1 now 2 records (gas reference by design, BC carbon tax unused).

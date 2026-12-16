@@ -187,6 +187,38 @@ def default_ledger_dir() -> Path:
     return Path(str(resources.files("pv") / "_ledger"))
 
 
+def _period(r: Record) -> tuple[str, str, dt.date]:
+    return (r.id, r.legal_status, r.effective_from)
+
+
+def current_records(records: Iterable[Record]) -> list[Record]:
+    """Entries not replaced by a later recording.
+
+    An entry with `supersedes: <its own id>` replaces the entries with the same id, legal status and
+    `effective_from` that were recorded before it (a correction of the same period). Replaced entries stay
+    in the file as history for earlier `as_of` views, and are skipped by views that can see the replacement
+    and by the overlap check. A change of legal status or period is a new entry, not a supersession.
+    """
+    recs = list(records)
+    latest: dict[tuple[str, str, dt.date], dt.date] = {}
+    for r in recs:
+        if r.supersedes == r.id:
+            key = _period(r)
+            latest[key] = max(latest.get(key, r.recorded_at), r.recorded_at)
+    return [r for r in recs if r.recorded_at >= latest.get(_period(r), r.recorded_at)]
+
+
+def due_records(records: Iterable[Record]) -> list[Record]:
+    """Entries subject to freshness SLAs: current entries, except point observations that a later observation
+    of the same id follows (they are history, like a superseded entry)."""
+    cur = current_records(records)
+    latest_obs: dict[str, dt.date] = {}
+    for r in cur:
+        if r.legal_status == "observation":
+            latest_obs[r.id] = max(latest_obs.get(r.id, r.effective_from), r.effective_from)
+    return [r for r in cur if r.legal_status != "observation" or r.effective_from == latest_obs[r.id]]
+
+
 @dataclass(frozen=True)
 class Ledger:
     records: tuple[Record, ...]
@@ -203,7 +235,7 @@ class Ledger:
         min_legal_status: MinStatus = "enacted",
         overrides: Iterable[Override] = (),
     ) -> LedgerView:
-        visible = [r for r in self.records if r.recorded_at <= as_of]
+        visible = current_records(r for r in self.records if r.recorded_at <= as_of)
         by_id: dict[str, list[Record]] = {}
         for r in visible:
             by_id.setdefault(r.id, []).append(r)
@@ -275,7 +307,9 @@ class LedgerView:
         recs = self.by_id.get(rid, [])
         if trusted:
             recs = [r for r in recs if r.overridden or r.passes(self.min_legal_status)]
-        return sorted(recs, key=lambda r: (r.effective_from, STATUS_RANK.get(r.legal_status, 9)))
+        # recorded_at breaks ties: of two entries for the same date and status, the later recording wins
+        rank = STATUS_RANK.get
+        return sorted(recs, key=lambda r: (r.effective_from, rank(r.legal_status, 9), r.recorded_at))
 
     def get(self, rid: str, *, trusted: bool = True, scenario: bool = False) -> Record:
         """Latest (by effective_from, as of the view date) entry for an id."""
@@ -437,7 +471,7 @@ def published_on(ref: str = "HEAD", repo: Path | None = None) -> Callable[[dt.da
 def validate(ledger: Ledger, today: dt.date) -> list[str]:
     """All integrity checks beyond the JSON schema. Returns human-readable errors (empty = valid)."""
     errs = list(ledger.errors)
-    groups: dict[tuple[str, str], list[Record]] = {}
+    due = {id(r) for r in due_records(ledger.records)}
     for r in ledger.records:
         where = f"{r.file}:{r.id}"
         if r.unit not in UNITS:
@@ -457,21 +491,50 @@ def validate(ledger: Ledger, today: dt.date) -> list[str]:
                 errs.append(f"{where}: excerpt longer than 25 words ({s.url})")
         if r.recorded_at > today:
             errs.append(f"{where}: recorded_at in the future")
+        if r.legal_status == "observation" and r.effective_from > r.recorded_at:
+            errs.append(f"{where}: observation dated after it was recorded")
         if r.legal_status in ("enacted", "in_force") and not r.has_primary:
             errs.append(f"{where}: {r.legal_status} record needs a primary source")
-        if r.is_stale(today):
+        if r.supersedes is not None:
+            if r.supersedes != r.id:
+                errs.append(f"{where}: supersedes must name the entry's own id ({r.supersedes!r})")
+            elif not any(_period(x) == _period(r) and x.recorded_at < r.recorded_at for x in ledger.records):
+                errs.append(f"{where}: supersedes matches no earlier entry of this status and effective_from")
+        if id(r) in due and r.is_stale(today):  # replaced entries and earlier observations are history
             sla = FRESHNESS_SLA_DAYS[r.freshness]
             errs.append(f"{where}: stale — retrieved {r.retrieved}, SLA {sla} days ({r.freshness})")
         if isinstance(r.value, dict) and r.unit != "text":
             for k, v in r.value.items():
                 if isinstance(v, bool):
                     errs.append(f"{where}: value[{k}] is boolean; use a number or text")
-        groups.setdefault((r.id, r.legal_status), []).append(r)
-    for (rid, status), recs in groups.items():
-        if status == "observation":  # point observations may accumulate
-            continue
-        recs = sorted(recs, key=lambda r: r.effective_from)
-        for a, b in itertools.pairwise(recs):
-            if a.effective_to is None or a.effective_to >= b.effective_from:
-                errs.append(f"{rid}: overlapping effective periods for status {status}")
+    # An as-of view sees the entries recorded by its date, so the period rules hold on every recording date:
+    # a later correction does not repair a view dated before it.
+    dup: dict[int, Record] = {}
+    overlaps: dict[tuple[str, str], dt.date] = {}  # first recording date on which the periods overlap
+    for day in sorted({r.recorded_at for r in ledger.records}):
+        periods: set[tuple[str, str, dt.date]] = set()
+        groups: dict[tuple[str, str], list[Record]] = {}
+        for r in current_records(x for x in ledger.records if x.recorded_at <= day):
+            if _period(r) in periods:
+                dup[id(r)] = r
+            periods.add(_period(r))
+            if r.legal_status != "observation":  # point observations may accumulate
+                groups.setdefault((r.id, r.legal_status), []).append(r)
+        for group, recs in groups.items():
+            recs.sort(key=lambda r: r.effective_from)
+            if any(
+                a.effective_to is None or a.effective_to >= b.effective_from
+                for a, b in itertools.pairwise(recs)
+            ):
+                overlaps.setdefault(group, day)
+    for r in dup.values():
+        errs.append(f"{r.file}:{r.id}: same status and effective_from recorded twice; use supersedes")
+    seen: set[tuple[str, str, dt.date, dt.date]] = set()
+    for r in ledger.records:
+        key = (*_period(r), r.recorded_at)
+        if key in seen:  # resolution would depend on file order
+            errs.append(f"{r.file}:{r.id}: duplicate entry (same status, effective_from and recorded_at)")
+        seen.add(key)
+    for (rid, status), day in overlaps.items():
+        errs.append(f"{rid}: overlapping effective periods for status {status} (as recorded on {day})")
     return errs

@@ -227,3 +227,86 @@ records:
     (Torys Q2 2026 says it remains to be seen). Torys page shows no exact publication date.
   recorded_at: 2026-09-29
   reviewer: source fetch 2026-09-29 (automated); human tax review pending
+- id: fed.ct_itc.domestic_content
+  jurisdiction: FED
+  instrument: ct_itc
+  parameter: domestic_content_requirement
+  value:
+    status: 'Budget 2026: domestic content bonus (not a requirement); targeted consultation on scope and parameters'
+    consultation_open: '2026-02-13'
+    consultation_close: '2026-03-13'
+    budget_2026: '2026-11-05'
+    credits: Clean Technology ITC; Clean Electricity ITC
+    bonus_ct_itc_max_pp: 10
+    bonus_ce_itc_max_pp: 5
+    thresholds: not specified
+    effective_date: not specified
+    decision: bonus announced; parameters pending a 60-day consultation from Budget 2026
+  unit: text
+  currency_basis: n/a
+  effective_from: 2026-02-13
+  effective_to: null
+  legal_status: proposed
+  confidence: high
+  freshness: announcement
+  sources:
+  - url: https://www.canada.ca/en/department-finance/news/2026/02/government-launches-consultations-on-potential-domestic-content-requirement-for-clean-technology-and-clean-electricity-investment-tax-credits.html
+    title: Government launches consultations on potential domestic content requirement for Clean Technology and
+      Clean Electricity investment tax credits
+    publisher: Department of Finance Canada
+    published: 2026-02-13
+    retrieved: 2026-12-11
+    locator: News release, paragraph 1
+    excerpt: launched consultations on the possibility of introducing a domestic content requirement under the Clean
+      Technology and Clean Electricity investment tax credits (ITCs).
+    source_type: primary_gov
+  - url: https://www.canada.ca/en/department-finance/news/2026/02/government-launches-consultations-on-potential-domestic-content-requirement-for-clean-technology-and-clean-electricity-investment-tax-credits.html
+    title: Government launches consultations on potential domestic content requirement for Clean Technology and
+      Clean Electricity investment tax credits
+    publisher: Department of Finance Canada
+    published: 2026-02-13
+    retrieved: 2026-09-29
+    locator: News release, submissions paragraph
+    excerpt: Canadians and stakeholders are encouraged to send their comments to cleangrowthitc-ciicroissancepropre@fin.gc.ca
+      by March 13, 2026.
+    source_type: primary_gov
+  - url: https://www.torys.com/en/our-latest-thinking/torys-quarterly/q2-2026/clean-economy-investment-tax-credits
+    title: Clean economy investment tax credits (Torys Quarterly, Q2 2026)
+    publisher: Torys LLP
+    published: null
+    retrieved: 2026-12-11
+    locator: Domestic content consultation discussion
+    excerpt: It remains to be seen whether the requirements will ultimately be introduced
+    source_type: secondary
+  - url: https://budget.canada.ca/2026/report-rapport/chap1-en.html
+    title: 'Chapter 1: Canada''s Investment Supercycle | Budget 2026'
+    publisher: Department of Finance Canada
+    published: 2026-11-05
+    retrieved: 2026-12-11
+    locator: Chapter 1, Clean Technology and Clean Electricity ITCs, domestic content paragraph
+    excerpt: the Government will conduct targeted consultations with stakeholders over the next 60 days to determine the scope and parameters
+    source_type: primary_gov
+  - url: https://budget.canada.ca/2026/report-rapport/chap1-en.html
+    title: 'Chapter 1: Canada''s Investment Supercycle | Budget 2026'
+    publisher: Department of Finance Canada
+    published: 2026-11-05
+    retrieved: 2026-12-11
+    locator: Chapter 1, domestic content paragraph (Clean Technology ITC bonus)
+    excerpt: a domestic content bonus of up to 10 percentage points under the Clean Technology investment tax credit
+    source_type: primary_gov
+  - url: https://budget.canada.ca/2026/report-rapport/chap1-en.html
+    title: 'Chapter 1: Canada''s Investment Supercycle | Budget 2026'
+    publisher: Department of Finance Canada
+    published: 2026-11-05
+    retrieved: 2026-12-11
+    locator: Chapter 1, domestic content paragraph (Clean Electricity ITC bonus)
+    excerpt: up to 5 percentage points under the Clean Electricity investment tax credit
+    source_type: primary_gov
+  notes: 'Budget 2026 (page modified 2026-11-05) turns the February 2026 domestic content requirement consultation
+    into a proposed bonus of up to 10 points (CT ITC) and up to 5 points (CE ITC), with scope, thresholds and dates
+    set after a 60-day targeted consultation (about early January 2027). No draft legislation found as of 2026-12-11;
+    status kept proposed. Budget 2026 also proposes extending both ITCs to the end of 2040 (CT phase-out to 15% in
+    2040, not 2034); fed.ct_itc.rate_schedule is unchanged because that extension is not enacted.'
+  recorded_at: 2026-12-11
+  reviewer: source re-fetch 2026-12-11 (automated); human tax review pending
+  supersedes: fed.ct_itc.domestic_content
